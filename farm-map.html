@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm Explorer | Future Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=DM+Sans:wght@400;600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#040b09;color:#eafff2;font-family:'DM Sans',sans-serif}
+nav{padding:18px 5%;background:#08150e;border-bottom:1px solid #1c5941;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-family:Orbitron;font-size:15px;font-weight:800}.logo span{color:#8bffb7}
+nav a{font-size:10px;color:#a9c4b3;text-decoration:none;margin-left:14px}
+main{max-width:1250px;margin:auto;padding:35px 4% 70px}
+.eyebrow{font:10px Orbitron;color:#8bffb7;letter-spacing:3px}
+h1{font:clamp(34px,6vw,65px) Orbitron;line-height:1.12;margin:17px 0}
+h1 span{color:#8bffb7;text-shadow:0 0 30px #8bffb755}
+p{font-size:12px;line-height:1.8;color:#91ac9a}
+.scene{height:570px;position:relative;overflow:hidden;border:1px solid #236c4a;border-radius:15px;background:radial-gradient(ellipse at 50% 40%,#1b5940,#0b271b 50%,#050e09);perspective:850px}
+.scene:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#7effb01b 1px,transparent 1px),linear-gradient(90deg,#7effb01b 1px,transparent 1px);background-size:40px 40px;transform:perspective(400px) rotateX(55deg) scale(1.7);transform-origin:bottom}
+.sun{position:absolute;right:15%;top:60px;width:65px;height:65px;border-radius:50%;background:#c8ffb5;box-shadow:0 0 70px #76ffb5}
+.land{position:absolute;bottom:-130px;left:-15%;width:130%;height:350px;background:linear-gradient(130deg,#164b2e,#092b1c);border:1px solid #6dffae;transform:rotateX(55deg);box-shadow:0 0 50px #40ff9c33}
+.field{position:absolute;bottom:90px;width:145px;height:95px;background:repeating-linear-gradient(0deg,#267844 0 10px,#143d28 11px 18px);border:1px solid #6effa0;transform:skewY(-12deg);box-shadow:0 0 20px #56ff9c33}
+.field.a{left:12%}.field.b{right:13%;bottom:170px;background:repeating-linear-gradient(90deg,#225d43 0 10px,#103321 11px 18px)}
+.greenhouse{position:absolute;left:42%;bottom:135px;width:140px;height:115px;border:3px solid #9effd1;background:#62ffd014;clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);box-shadow:0 0 30px #54ffad44}
+.solar{position:absolute;left:43%;top:25%;font-size:40px;filter:drop-shadow(0 0 10px #65eaff)}
+.marker{position:absolute;z-index:3;background:#09241aee;color:#eafff2;border:1px solid #7dffb7;padding:12px;border-radius:9px;cursor:pointer;font:10px Orbitron;box-shadow:0 0 18px #61ffae44;transition:.2s}
+.marker:hover,.marker.active{background:#235638;transform:scale(1.08);box-shadow:0 0 25px #7dffb7aa}
+.marker small{display:block;color:#b0e5c0;font:9px 'DM Sans';margin-top:5px}
+.m1{left:7%;top:24%}.m2{right:7%;top:30%}.m3{left:8%;bottom:20%}.m4{right:9%;bottom:18%}.m5{left:43%;top:58%}
+.hud{position:absolute;top:15px;left:15px;font:9px Orbitron;letter-spacing:1px;color:#a5ffcb;z-index:4}
+.hud2{position:absolute;right:15px;top:15px;font:9px Orbitron;color:#a5ffcb;z-index:4}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:#8bffb7;box-shadow:0 0 15px #8bffb7;animation:scan 6s linear infinite;z-index:5;pointer-events:none}
+@keyframes scan{to{top:100%}}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+button.control{padding:10px 14px;border:1px solid #296746;border-radius:7px;background:#10251a;color:#8bffb7;font-weight:800;font-size:10px;cursor:pointer}
+button.control:hover{background:#1a452b}
+input[type=range]{accent-color:#8bffb7;width:140px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.panel{border:1px solid #1e563b;background:#0b1b13;border-radius:12px;padding:20px}
+.panel h2{font:14px Orbitron}
+.zone-icon{font-size:38px}
+.zone-name{font:21px Orbitron;color:#8bffb7;margin:12px 0}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.data div{background:#11291b;padding:12px;border-radius:8px}
+.data small{display:block;color:#91ac9a;font-size:9px}
+.data strong{display:block;color:#8bffb7;font-size:12px;margin-top:7px}
+.progress{height:5px;background:#24432e;border-radius:9px;margin-top:10px;overflow:hidden}
+.progress div{height:100%;background:#8bffb7;width:70%}
+@media(max-width:650px){.scene{height:510px}.grid{grid-template-columns:1fr}.marker{font-size:8px;padding:8px}.m1{left:3%}.m2{right:3%}.m3{left:3%}.m4{right:3%}.m5{left:40%}}
+</style>
+</head>
+<nav class="master-nav">
+  <a href="index.html" class="brand">FARM<span> FUTURE LAB</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="designer.html">DESIGNER</a>
+    <a href="technology.html">TECHNOLOGY</a>
+    <a href="simulation.html">SIMULATION</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="comparison.html">COMPARISON</a>
+    <a href="virtual-farm.html">VIRTUAL FARM</a>
+    <a href="farm-map.html">FARM MAP</a>
+    <a href="farm-assistant.html">AI ASSISTANT</a>
+  </div>
+</nav>
+
+<style>
+.master-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(3, 15, 11, .96);
+  border-bottom: 1px solid #a5ff3f55;
+  backdrop-filter: blur(18px);
+  font-family: Arial, sans-serif;
+}
+
+.master-nav .brand {
+  color: #f5fff0;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.master-nav .brand span {
+  color: #a5ff3f;
+}
+
+.master-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 13px;
+}
+
+.master-nav .nav-links a {
+  color: #c4d8ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.master-nav .nav-links a:hover {
+  color: #a5ff3f;
+  text-shadow: 0 0 12px #a5ff3f;
+}
+
+@media(max-width: 850px) {
+  .master-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .master-nav .nav-links {
+    justify-content: flex-start;
+  }
+}
+</style>
+<body>
+<nav>
+<div class="logo">FARM <span>FUTURE LAB</span></div>
+<div><a href="index.html">HOME</a><a href="farm-map.html">FARM MAP</a><a href="technology.html">TECHNOLOGY</a></div>
+</nav>
+<main>
+<div class="eyebrow">DIGITAL WORLD / EXPLORATION ENGINE</div>
+<h1>FARM <span>EXPLORER.</span></h1>
+<p>Navigate your futuristic digital farm. Select a zone, change the viewing scale and discover the virtual agricultural environment.</p>
+
+<div class="controls">
+<button class="control" onclick="moveView(-10,0)">← ROTATE LEFT</button>
+<button class="control" onclick="moveView(10,0)">ROTATE RIGHT →</button>
+<button class="control" onclick="moveView(0,-10)">↑ TILT UP</button>
+<button class="control" onclick="moveView(0,10)">↓ TILT DOWN</button>
+<button class="control" onclick="resetView()">RESET VIEW</button>
+<label style="font-size:10px;color:#9eb5a5;display:flex;align-items:center;gap:8px">ZOOM <input type="range" min="80" max="125" value="100" oninput="zoomView(this.value)"></label>
+</div>
+
+<div class="scene" id="scene">
+<div class="hud">FARM TERRAIN / DIGITAL TWIN</div>
+<div class="hud2" id="coordinates">VIEW 00 / 00</div>
+<div class="sun"></div>
+<div class="land"></div>
+<div class="field a"></div>
+<div class="field b"></div>
+<div class="greenhouse"></div>
+<div class="solar">☀️</div>
+<div class="scan"></div>
+<button class="marker m1 active" onclick="selectZone(0,this)">01 / CROPS<small>Production sector</small></button>
+<button class="marker m2" onclick="selectZone(1,this)">02 / GREENHOUSE<small>Climate systems</small></button>
+<button class="marker m3" onclick="selectZone(2,this)">03 / WATER<small>Reservoir sector</small></button>
+<button class="marker m4" onclick="selectZone(3,this)">04 / SOLAR<small>Energy sector</small></button>
+<button class="marker m5" onclick="selectZone(4,this)">05 / ROBOTICS<small>Automation centre</small></button>
+</div>
+
+<div class="grid">
+<section class="panel">
+<div class="eyebrow">HOLOGRAPHIC INFORMATION</div>
+<div class="zone-icon" id="icon">🌱</div>
+<div class="zone-name" id="name">CROP PRODUCTION</div>
+<p id="desc">A virtual cultivation area for exploring modern crop production and monitoring concepts.</p>
+<div class="data">
+<div><small>ZONE ID</small><strong id="id">01</strong></div>
+<div><small>ZONE TYPE</small><strong id="type">CULTIVATION</strong></div>
+</div>
+</section>
+<section class="panel">
+<div class="eyebrow">SIMULATED ENVIRONMENT</div>
+<h2>FARM TELEMETRY</h2>
+<div class="data">
+<div><small>TEMPERATURE</small><strong id="temp">28°C</strong></div>
+<div><small>HUMIDITY</small><strong id="humidity">65%</strong></div>
+<div><small>WATER</small><strong>75%</strong></div>
+<div><small>ENERGY</small><strong>82%</strong></div>
+</div>
+<div class="progress"><div></div></div>
+<p style="font-size:9px">Illustrative digital values, not live sensor readings.</p>
+</section>
+</div>
+</main>
+<script>
+const zones=[
+["🌱","CROP PRODUCTION","01","CULTIVATION","A virtual cultivation area for exploring modern crop production and monitoring concepts."],
+["🏡","SMART GREENHOUSE","02","CLIMATE CONTROL","A greenhouse zone introducing controlled growing environments, ventilation and smart lighting."],
+["💧","WATER RESERVOIR","03","WATER MANAGEMENT","A virtual water resource zone for learning about irrigation and responsible water management."],
+["☀️","SOLAR ENERGY","04","RENEWABLE ENERGY","A renewable energy sector showing how solar technologies can support agricultural operations."],
+["🤖","ROBOTICS HUB","05","AUTOMATION","An innovation area for exploring agricultural robots and automated farm operations."]
+];
+function selectZone(i,b){
+document.querySelectorAll(".marker").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+let z=zones[i];
+["icon","name","id","type","desc"].forEach((key,n)=>document.getElementById(key).textContent=z[n]);
+}
+let rx=0,ry=0,zoom=100;
+function render(){
+let land=document.querySelector(".land");
+land.style.transform=`rotateX(${55+ry}deg) rotateZ(${-5+rx*.2}deg) scale(${zoom/100})`;
+document.getElementById("coordinates").textContent=`VIEW ${String(Math.round(rx+50)).padStart(2,"0")} / ${String(Math.round(ry+50)).padStart(2,"0")}`;
+}
+function moveView(x,y){rx=Math.max(-30,Math.min(30,rx+x));ry=Math.max(-15,Math.min(15,ry+y));render()}
+function zoomView(v){zoom=Number(v);render()}
+function resetView(){rx=0;ry=0;zoom=100;render();document.querySelector('input[type=range]').value=100}
+</script>
+</body>
+</html>

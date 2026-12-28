@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm Designer | Farm Future Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#040b09;color:#eafff2;font-family:'DM Sans',sans-serif}
+nav{padding:18px 5%;background:#08150e;border-bottom:1px solid #1c5941;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font:800 15px Orbitron}.logo span{color:#8bffb7}
+nav a{font-size:10px;color:#a9c4b3;text-decoration:none;margin-left:14px}
+main{max-width:1250px;margin:auto;padding:35px 4% 70px}
+.eyebrow{font:10px Orbitron;color:#8bffb7;letter-spacing:3px}
+h1{font:clamp(32px,6vw,62px) Orbitron;margin:17px 0}
+h1 span{color:#8bffb7;text-shadow:0 0 25px #76ffb555}
+p{font-size:12px;line-height:1.8;color:#91ac9a}
+.hero{padding:30px;border:1px solid #286c49;border-radius:14px;background:radial-gradient(circle at 85% 20%,#20583c,#091a11 60%);position:relative;overflow:hidden}
+.hero:after{content:"DESIGN / PLAN / CREATE / INNOVATE";font:10px Orbitron;letter-spacing:3px;color:#8bffb7;display:block;margin-top:25px}
+.hero-icon{position:absolute;right:8%;top:25%;font-size:90px;filter:drop-shadow(0 0 20px #8bffb7)}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:22px}
+.panel{background:#0b1b13;border:1px solid #20583b;border-radius:12px;padding:20px}
+.panel h2{font:14px Orbitron;color:#b4ffcb}
+label{display:block;font-size:11px;color:#b8d6c1;margin:15px 0 7px}
+input,select{width:100%;padding:12px;background:#10251a;border:1px solid #326b49;color:#eafff2;border-radius:7px;outline:none}
+input:focus,select:focus{border-color:#8bffb7}
+button{padding:11px 14px;background:#153622;border:1px solid #3b8054;color:#a4ffc0;border-radius:7px;font-size:10px;font-weight:800;cursor:pointer}
+button:hover{background:#245c37}
+button.active{background:#327c4b;color:white}
+.full{width:100%;margin-top:15px}
+.scene{height:390px;position:relative;overflow:hidden;border:1px solid #286b49;border-radius:12px;background:radial-gradient(ellipse at 50% 30%,#205c3e,#0b271b 60%,#050e09);perspective:850px}
+.scene:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#7effb01b 1px,transparent 1px),linear-gradient(90deg,#7effb01b 1px,transparent 1px);background-size:35px 35px;transform:perspective(400px) rotateX(55deg) scale(1.7);transform-origin:bottom}
+.terrain{position:absolute;bottom:-100px;left:-10%;width:120%;height:300px;background:#12482a;border:1px solid #6dffae;transform:rotateX(55deg);display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:15px;transition:.3s}
+.plot{background:repeating-linear-gradient(0deg,#246a3e 0 9px,#153c27 10px 16px);border:1px solid #72eaa0;opacity:.9}
+.plot.greenhouse{background:repeating-linear-gradient(90deg,#3b9a76 0 5px,#173d31 6px 13px)}
+.plot.solar{background:repeating-linear-gradient(45deg,#4c8fa4 0 5px,#18384b 6px 12px)}
+.plot.water{background:repeating-linear-gradient(0deg,#1687a4 0 8px,#0b4356 9px 15px)}
+.hud{position:absolute;top:13px;left:13px;font:9px Orbitron;color:#a5ffcb;z-index:2}
+.sun{position:absolute;right:13%;top:50px;font-size:38px;filter:drop-shadow(0 0 15px #8bffb7)}
+.zone{position:absolute;z-index:3;background:#09241aee;border:1px solid #7dffb7;padding:9px;border-radius:7px;font:9px Orbitron;color:white}
+.z1{left:8%;top:27%}.z2{right:8%;top:28%}.z3{left:9%;bottom:17%}.z4{right:9%;bottom:17%}
+.result{background:#102a1a;padding:17px;border-radius:9px;margin-top:15px}
+.result strong{font:19px Orbitron;color:#8bffb7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.stat{background:#102a1a;border-radius:8px;padding:13px}
+.stat small{display:block;color:#91ac9a;font-size:9px}
+.stat strong{display:block;color:#8bffb7;font:14px Orbitron;margin-top:8px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero-icon{font-size:60px;opacity:.4}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.scene{height:350px}}
+</style>
+</head>
+<nav class="master-nav">
+  <a href="index.html" class="brand">FARM<span> FUTURE LAB</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="designer.html">DESIGNER</a>
+    <a href="technology.html">TECHNOLOGY</a>
+    <a href="simulation.html">SIMULATION</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="comparison.html">COMPARISON</a>
+    <a href="virtual-farm.html">VIRTUAL FARM</a>
+    <a href="farm-map.html">FARM MAP</a>
+    <a href="farm-assistant.html">AI ASSISTANT</a>
+  </div>
+</nav>
+
+<style>
+.master-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(3, 15, 11, .96);
+  border-bottom: 1px solid #a5ff3f55;
+  backdrop-filter: blur(18px);
+  font-family: Arial, sans-serif;
+}
+
+.master-nav .brand {
+  color: #f5fff0;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.master-nav .brand span {
+  color: #a5ff3f;
+}
+
+.master-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 13px;
+}
+
+.master-nav .nav-links a {
+  color: #c4d8ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.master-nav .nav-links a:hover {
+  color: #a5ff3f;
+  text-shadow: 0 0 12px #a5ff3f;
+}
+
+@media(max-width: 850px) {
+  .master-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .master-nav .nav-links {
+    justify-content: flex-start;
+  }
+}
+</style>
+<body>
+<nav>
+<div class="logo">FARM <span>FUTURE LAB</span></div>
+<div><a href="index.html">HOME</a><a href="virtual-farm.html">VIRTUAL FARM</a><a href="technology.html">TECHNOLOGY</a><a href="farm-map.html">FARM MAP</a></div>
+</nav>
+<main>
+<section class="hero">
+<div class="eyebrow">DIGITAL AGRICULTURE DESIGN STUDIO</div>
+<h1>FARM <span>DESIGNER.</span></h1>
+<p>Design your own futuristic farm. Configure the farming system, select technologies and generate an interactive conceptual farm layout.</p>
+<div class="hero-icon">🏗️</div>
+</section>
+
+<div class="layout">
+<section class="panel">
+<div class="eyebrow">01 / DESIGN CONFIGURATION</div>
+<h2>CREATE YOUR FARM</h2>
+
+<label>Farm Name</label>
+<input id="farmName" placeholder="Enter your farm name">
+
+<label>Farming System</label>
+<select id="system" onchange="updateDesign()">
+<option value="SMART GREENHOUSE">Smart Greenhouse</option>
+<option value="VERTICAL FARMING">Vertical Farming</option>
+<option value="HYDROPONICS">Hydroponics</option>
+<option value="INTEGRATED FARMING">Integrated Farming</option>
+<option value="TRADITIONAL FARMING">Traditional Farming</option>
+</select>
+
+<label>Farm Area (hectares)</label>
+<input id="area" type="number" min="1" max="10000" value="10" oninput="updateDesign()">
+
+<label>Primary Crop</label>
+<select id="crop" onchange="updateDesign()">
+<option>Vegetables</option>
+<option>Oil Palm</option>
+<option>Rubber</option>
+<option>Fruit Crops</option>
+<option>Herbs</option>
+<option>Mixed Crops</option>
+</select>
+
+<label>Technology Integration</label>
+<select id="technology" onchange="updateDesign()">
+<option>AI + IoT + Automation</option>
+<option>Smart Irrigation</option>
+<option>Drone Monitoring</option>
+<option>Solar Energy</option>
+<option>Basic Technology</option>
+</select>
+
+<label>Design Style</label>
+<select id="style" onchange="updateDesign()">
+<option>Futuristic Eco Farm</option>
+<option>Industrial Smart Farm</option>
+<option>Green Sustainable Farm</option>
+</select>
+
+<button class="full" onclick="generate()">GENERATE FARM DESIGN →</button>
+<button class="full" onclick="saveFarm()">SAVE FARM PROFILE</button>
+<div id="message" style="font-size:10px;color:#8bffb7;margin-top:12px"></div>
+</section>
+
+<section>
+<div class="panel">
+<div class="eyebrow">02 / LIVE FARM VISUALIZER</div>
+<h2>YOUR DIGITAL FARM</h2>
+<p>Conceptual layout preview based on your selected design settings.</p>
+<div class="scene">
+<div class="hud">FARM DESIGN / 3D STYLE VIEW</div>
+<div class="sun">☀️</div>
+<div class="terrain" id="terrain">
+<div class="plot"></div><div class="plot greenhouse"></div>
+<div class="plot"></div><div class="plot solar"></div>
+<div class="plot water"></div><div class="plot"></div>
+<div class="plot greenhouse"></div><div class="plot"></div>
+</div>
+<div class="zone z1">CROP ZONE</div>
+<div class="zone z2">GREENHOUSE</div>
+<div class="zone z3">WATER</div>
+<div class="zone z4">ENERGY</div>
+</div>
+<div class="stats">
+<div class="stat"><small>FARM AREA</small><strong id="areaOut">10 HA</strong></div>
+<div class="stat"><small>FARM SYSTEM</small><strong id="systemOut">SMART</strong></div>
+<div class="stat"><small>TECH LEVEL</small><strong id="techOut">HIGH</strong></div>
+</div>
+</div>
+
+<div class="panel" style="margin-top:15px">
+<div class="eyebrow">03 / DESIGN SUMMARY</div>
+<h2>FARM BLUEPRINT</h2>
+<div class="result">
+<strong id="resultName">MY FUTURE FARM</strong>
+<p id="summary">Your farm design will appear here after generation.</p>
+</div>
+<div class="stats">
+<div class="stat"><small>MAIN CROP</small><strong id="cropOut">VEGETABLES</strong></div>
+<div class="stat"><small>TECHNOLOGY</small><strong id="technologyOut">AI + IoT</strong></div>
+<div class="stat"><small>DESIGN STYLE</small><strong id="styleOut">ECO FARM</strong></div>
+</div>
+</div>
+</section>
+</div>
+<p style="font-size:10px;margin-top:25px">Educational design prototype. The visual layout is conceptual and not a surveyed farm plan, engineering blueprint or professional land-use recommendation.</p>
+</main>
+<script>
+function short(s,n=13){return s.length>n?s.slice(0,n-1)+"…":s}
+function updateDesign(){
+let area=Math.max(0,Number(document.getElementById("area").value)||0);
+let system=document.getElementById("system").value;
+let tech=document.getElementById("technology").value;
+document.getElementById("areaOut").textContent=area+" HA";
+document.getElementById("systemOut").textContent=short(system);
+document.getElementById("techOut").textContent=tech.includes("AI")?"ADVANCED":tech.includes("Basic")?"BASIC":"SMART";
+document.getElementById("terrain").style.filter=system==="VERTICAL FARMING"?"hue-rotate(30deg)":system==="HYDROPONICS"?"hue-rotate(100deg)":"none";
+}
+function generate(){
+let name=document.getElementById("farmName").value.trim()||"MY FUTURE FARM";
+let area=Math.max(0,Number(document.getElementById("area").value)||0);
+let system=document.getElementById("system").value;
+let crop=document.getElementById("crop").value;
+let technology=document.getElementById("technology").value;
+let style=document.getElementById("style").value;
+document.getElementById("resultName").textContent=name.toUpperCase();
+document.getElementById("summary").textContent="A "+area+" hectare "+system.toLowerCase()+" concept designed for "+crop.toLowerCase()+", integrating "+technology.toLowerCase()+" in a "+style.toLowerCase()+" environment.";
+document.getElementById("cropOut").textContent=crop.toUpperCase();
+document.getElementById("technologyOut").textContent=short(technology.toUpperCase(),15);
+document.getElementById("styleOut").textContent=short(style.toUpperCase(),13);
+document.getElementById("message").textContent="✓ Farm concept generated successfully.";
+updateDesign();
+}
+function saveFarm(){
+let data={
+name:document.getElementById("farmName").value.trim()||"MY FUTURE FARM",
+system:document.getElementById("system").value,
+size:document.getElementById("area").value,
+crop:document.getElementById("crop").value,
+technology:document.getElementById("technology").value,
+style:document.getElementById("style").value
+};
+localStorage.setItem("farmFutureLabData",JSON.stringify(data));
+document.getElementById("message").textContent="✓ Farm profile saved in this browser.";
+}
+updateDesign();
+generate();
+</script>
+</body>
+</html>

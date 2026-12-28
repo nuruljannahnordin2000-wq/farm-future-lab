@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm Future Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=DM+Sans:wght@400;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#040b09;color:#eafff2;font-family:'DM Sans',sans-serif}
+nav{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;background:#08150e;border-bottom:1px solid #20583b}
+.logo{font:800 15px Orbitron}.logo span{color:#8bffb7}nav a{color:#a9c4b3;text-decoration:none;font-size:10px;margin-left:13px}
+main{max-width:1250px;margin:auto;padding:45px 4%}
+.hero{min-height:480px;border:1px solid #286c49;border-radius:17px;padding:45px;display:flex;align-items:center;background:radial-gradient(circle at 80% 30%,#23603f,#0a1b11 55%,#040b09);position:relative;overflow:hidden}
+.hero:after{content:"FUTURE AGRICULTURE / DIGITAL INNOVATION / SMART SYSTEMS";position:absolute;bottom:25px;left:40px;color:#8bffb7;font:10px Orbitron;letter-spacing:2px}
+.content{max-width:650px;position:relative;z-index:2}.eyebrow{font:10px Orbitron;color:#8bffb7;letter-spacing:3px}
+h1{font:clamp(38px,7vw,75px) Orbitron;line-height:1.15;margin:20px 0}
+h1 span{color:#8bffb7;text-shadow:0 0 30px #8bffb755}
+p{font-size:13px;line-height:1.9;color:#a3bba9}
+.heroicon{position:absolute;right:8%;font-size:150px;filter:drop-shadow(0 0 25px #8bffb7);opacity:.85}
+button{padding:13px 20px;background:#173c27;border:1px solid #66c78b;color:#b7ffcb;border-radius:7px;cursor:pointer;font-weight:bold;font-size:10px}
+.section{margin-top:50px}.section h2{font:18px Orbitron}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
+.card{background:#0b1b13;border:1px solid #20583b;border-radius:12px;padding:22px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#8bffb7;box-shadow:0 0 25px #5cff9c22}
+.icon{font-size:38px}.card h3{font:13px Orbitron;color:#a6ffc0;margin-top:18px}
+.card p{font-size:11px;min-height:50px}
+.card a{color:#8bffb7;text-decoration:none;font-size:10px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}
+.stat{background:#10281a;padding:20px;border:1px solid #20583b;border-radius:10px}
+.stat strong{font:22px Orbitron;color:#8bffb7;display:block}
+.stat small{font-size:9px;color:#9bb5a3}
+.banner{margin-top:30px;padding:30px;border:1px solid #347d52;border-radius:12px;background:linear-gradient(110deg,#123b24,#0a1710)}
+footer{padding:35px;text-align:center;color:#718d79;font-size:10px}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.heroicon{opacity:.25;right:3%}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero{padding:25px}}
+</style>
+<style>
+#cinematicIntro{
+ position:fixed;inset:0;z-index:99999;
+ background:radial-gradient(circle,#123c28 0%,#06140e 55%,#020806 100%);
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ transition:opacity 1s,visibility 1s;
+ font-family:Arial,sans-serif;
+}
+#cinematicIntro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.introLogo{
+ font-size:clamp(30px,7vw,65px);
+ font-weight:900;letter-spacing:5px;color:#eaffdf;
+ text-shadow:0 0 20px #a5ff3f;
+ animation:logoGlow 2s infinite alternate;
+}
+.introLogo span{color:#a5ff3f}
+.introTag{color:#45f5e8;letter-spacing:5px;font-size:11px;margin-top:15px}
+.radar{
+ width:170px;height:170px;border-radius:50%;
+ border:1px solid #45f5e8;
+ margin:35px 0;position:relative;
+ background:repeating-radial-gradient(circle,transparent 0 25px,#45f5e833 26px 27px);
+ box-shadow:0 0 35px #45f5e833;
+ overflow:hidden;
+}
+.radar:after{
+ content:"";position:absolute;inset:0;
+ background:conic-gradient(from 0deg,transparent 70%,#a5ff3f88);
+ animation:radarSpin 2.5s linear infinite;
+ border-radius:50%;
+}
+.radarDot{
+ position:absolute;width:9px;height:9px;border-radius:50%;
+ background:#a5ff3f;box-shadow:0 0 15px #a5ff3f;
+ left:65%;top:35%;z-index:2
+}
+.introLoading{color:#a5ff3f;font-size:12px;letter-spacing:3px}
+.introTrack{width:230px;height:4px;background:#23422d;margin:15px;border-radius:10px;overflow:hidden}
+.introProgress{height:100%;width:0;background:linear-gradient(90deg,#a5ff3f,#45f5e8);transition:width .15s}
+#enterFarm{
+ margin-top:20px;padding:15px 30px;
+ border:1px solid #a5ff3f;background:#a5ff3f;
+ color:#06120a;font-weight:900;letter-spacing:2px;
+ border-radius:8px;cursor:pointer;display:none;
+ box-shadow:0 0 25px #a5ff3f66
+}
+#enterFarm:hover{transform:scale(1.05)}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+@keyframes logoGlow{
+ from{text-shadow:0 0 10px #a5ff3f}
+ to{text-shadow:0 0 35px #a5ff3f,0 0 60px #45f5e8}
+}
+</style>
+</head>
+</head>
+<body>
+<div id="cinematicIntro">
+ <div class="eyebrow">WELCOME TO THE FUTURE OF AGRICULTURE</div>
+ <div class="introLogo">FARM <span>FUTURE LAB</span></div>
+ <div class="introTag">INTELLIGENT AGRICULTURE EXPERIENCE</div>
+ <div class="radar"><div class="radarDot"></div></div>
+ <div class="introLoading" id="loadingText">INITIALIZING SYSTEM 0%</div>
+ <div class="introTrack"><div class="introProgress" id="introProgress"></div></div>
+ <button id="enterFarm" onclick="enterFarm()">ENTER FARM UNIVERSE ↗</button>
+</div>
+<nav class="master-nav">
+  <a href="index.html" class="brand">FARM<span> FUTURE LAB</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="designer.html">DESIGNER</a>
+    <a href="technology.html">TECHNOLOGY</a>
+    <a href="simulation.html">SIMULATION</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="comparison.html">COMPARISON</a>
+    <a href="virtual-farm.html">VIRTUAL FARM</a>
+    <a href="farm-map.html">FARM MAP</a>
+    <a href="farm-assistant.html">AI ASSISTANT</a>
+  </div>
+</nav>
+
+<style>
+.master-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(3, 15, 11, .96);
+  border-bottom: 1px solid #a5ff3f55;
+  backdrop-filter: blur(18px);
+  font-family: Arial, sans-serif;
+}
+
+.master-nav .brand {
+  color: #f5fff0;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.master-nav .brand span {
+  color: #a5ff3f;
+}
+
+.master-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 13px;
+}
+
+.master-nav .nav-links a {
+  color: #c4d8ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.master-nav .nav-links a:hover {
+  color: #a5ff3f;
+  text-shadow: 0 0 12px #a5ff3f;
+}
+
+@media(max-width: 850px) {
+  .master-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .master-nav .nav-links {
+    justify-content: flex-start;
+  }
+}
+</style>
+<nav><div class="logo">FARM <span>FUTURE LAB</span></div>
+<div><a href="index.html">HOME</a><a href="designer.html">DESIGNER</a><a href="technology.html">TECHNOLOGY</a><a href="simulation.html">SIMULATION</a><a href="dashboard.html">DASHBOARD</a><a href="comparison.html">COMPARISON</a></div></nav>
+<main>
+<section class="hero">
+<div class="content">
+<div class="eyebrow">WELCOME TO THE NEXT GENERATION</div>
+<h1>BEYOND <span>TRADITIONAL</span> FARMING.</h1>
+<p>A digital agriculture platform bringing together smart farming concepts, interactive simulations, futuristic farm design and intelligent technology exploration.</p>
+<button onclick="location.href='virtual-farm.html'">ENTER VIRTUAL FARM →</button>
+</div><div class="heroicon">🌐</div>
+</section>
+<section class="section">
+<div class="eyebrow">EXPLORE THE ECOSYSTEM</div><h2>YOUR AGRICULTURAL COMMAND CENTRE</h2>
+<div class="grid">
+<div class="card"><div class="icon">🏗️</div><h3>FARM DESIGNER</h3><p>Create your own conceptual digital farm and configure farming systems.</p><a href="designer.html">OPEN DESIGN STUDIO →</a></div>
+<div class="card"><div class="icon">⚙️</div><h3>TECHNOLOGY UNIVERSE</h3><p>Explore AI, IoT, drones, robotics and renewable energy.</p><a href="technology.html">EXPLORE TECHNOLOGY →</a></div>
+<div class="card"><div class="icon">🧪</div><h3>FARM SIMULATION</h3><p>Adjust environmental settings and run educational farm simulations.</p><a href="simulation.html">RUN SIMULATION →</a></div>
+<div class="card"><div class="icon">📊</div><h3>SMART DASHBOARD</h3><p>Explore a central overview of illustrative farm indicators.</p><a href="dashboard.html">OPEN DASHBOARD →</a></div>
+<div class="card"><div class="icon">⚔️</div><h3>FARM COMPARISON</h3><p>Compare two conceptual farming systems using the same demo criteria.</p><a href="comparison.html">COMPARE FARMS →</a></div>
+<div class="card"><div class="icon">🗺️</div><h3>FARM MAP</h3><p>Explore the conceptual digital farm environment and interactive zones.</p><a href="farm-map.html">EXPLORE MAP →</a></div>
+</div>
+</section>
+<section class="section">
+<div class="eyebrow">PLATFORM OVERVIEW</div><h2>ONE DIGITAL AGRICULTURE ECOSYSTEM</h2>
+<div class="stats">
+<div class="stat"><strong>06</strong><small>CORE MODULES</small></div>
+<div class="stat"><strong>AI</strong><small>INTELLIGENCE CONCEPT</small></div>
+<div class="stat"><strong>IoT</strong><small>CONNECTED FARM CONCEPT</small></div>
+<div class="stat"><strong>∞</strong><small>INNOVATION POSSIBILITIES</small></div>
+</div>
+</section>
+<div class="banner"><div class="eyebrow">THE FUTURE STARTS HERE</div><h2 style="font:20px Orbitron">DESIGN. SIMULATE. INNOVATE.</h2><p>Explore how technology can transform the way we understand agriculture.</p></div>
+</main>
+<footer>FARM FUTURE LAB © 2026 | DIGITAL AGRICULTURE INNOVATION</footer>
+<script>
+let introValue=0;
+const introTimer=setInterval(()=>{
+ introValue=Math.min(introValue+2,100);
+ document.getElementById("introProgress").style.width=introValue+"%";
+ document.getElementById("loadingText").textContent=
+ "INITIALIZING SYSTEM "+introValue+"%";
+
+ if(introValue>=100){
+  clearInterval(introTimer);
+  document.getElementById("loadingText").textContent="SYSTEM READY";
+  document.getElementById("enterFarm").style.display="block";
+ }
+},50);
+
+function enterFarm(){
+ document.getElementById("cinematicIntro").classList.add("hide");
+}
+</script>
+</body>
+</html>
+</body>
+</html>

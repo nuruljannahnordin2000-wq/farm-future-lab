@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Farm | Farm Future Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=DM+Sans:wght@400;600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#040b09;color:#eafff2;font-family:'DM Sans',sans-serif}
+nav{padding:18px 5%;background:#08150e;border-bottom:1px solid #1c5941;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font:800 15px Orbitron}.logo span{color:#8bffb7}
+nav a{font-size:10px;color:#a9c4b3;text-decoration:none;margin-left:14px}
+main{max-width:1250px;margin:auto;padding:35px 4% 70px}
+.eyebrow{font:10px Orbitron;color:#8bffb7;letter-spacing:3px}
+h1{font:clamp(32px,6vw,62px) Orbitron;margin:17px 0}
+h1 span{color:#8bffb7;text-shadow:0 0 25px #76ffb555}
+p{font-size:12px;line-height:1.8;color:#91ac9a}
+.scene{height:510px;position:relative;overflow:hidden;border:1px solid #236c4a;border-radius:15px;background:radial-gradient(ellipse at 50% 35%,#205c3e,#0b271b 55%,#050e09);perspective:850px}
+.scene:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#7effb01b 1px,transparent 1px),linear-gradient(90deg,#7effb01b 1px,transparent 1px);background-size:40px 40px;transform:perspective(400px) rotateX(55deg) scale(1.7);transform-origin:bottom}
+.sun{position:absolute;right:15%;top:55px;width:65px;height:65px;border-radius:50%;background:#c8ffb5;box-shadow:0 0 70px #76ffb5}
+.land{position:absolute;bottom:-130px;left:-15%;width:130%;height:350px;background:linear-gradient(130deg,#164b2e,#092b1c);border:1px solid #6dffae;transform:rotateX(55deg);box-shadow:0 0 50px #40ff9c33;transition:.3s}
+.field{position:absolute;bottom:90px;width:145px;height:95px;background:repeating-linear-gradient(0deg,#267844 0 10px,#143d28 11px 18px);border:1px solid #6effa0;transform:skewY(-12deg);box-shadow:0 0 20px #56ff9c33}
+.field.a{left:12%}.field.b{right:13%;bottom:170px;background:repeating-linear-gradient(90deg,#225d43 0 10px,#103321 11px 18px)}
+.greenhouse{position:absolute;left:42%;bottom:135px;width:140px;height:115px;border:3px solid #9effd1;background:#62ffd014;clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);box-shadow:0 0 30px #54ffad44}
+.marker{position:absolute;z-index:3;background:#09241aee;color:#eafff2;border:1px solid #7dffb7;padding:12px;border-radius:9px;cursor:pointer;font:10px Orbitron;box-shadow:0 0 18px #61ffae44;transition:.2s}
+.marker:hover,.marker.active{background:#235638;transform:scale(1.08);box-shadow:0 0 25px #7dffb7aa}
+.marker small{display:block;color:#b0e5c0;font:9px 'DM Sans';margin-top:5px}
+.m1{left:7%;top:24%}.m2{right:7%;top:30%}.m3{left:8%;bottom:20%}.m4{right:9%;bottom:18%}.m5{left:43%;top:58%}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:#8bffb7;box-shadow:0 0 15px #8bffb7;animation:scan 6s linear infinite;z-index:5;pointer-events:none}
+@keyframes scan{to{top:100%}}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+button{padding:10px 14px;border:1px solid #296746;border-radius:7px;background:#10251a;color:#8bffb7;font-weight:800;font-size:10px;cursor:pointer}
+button:hover{background:#1a452b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.panel{border:1px solid #1e563b;background:#0b1b13;border-radius:12px;padding:20px}
+.panel h2{font:14px Orbitron}
+.zone-icon{font-size:38px}
+.zone-name{font:20px Orbitron;color:#8bffb7;margin:12px 0}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.data div{background:#11291b;padding:12px;border-radius:8px}
+.data small{display:block;color:#91ac9a;font-size:9px}
+.data strong{display:block;color:#8bffb7;font-size:13px;margin-top:7px}
+.status{font:10px Orbitron;color:#8bffb7;margin-top:15px}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:13px;background:#11291b;border-radius:8px;margin:9px 0;font-size:11px}
+.switch button{min-width:75px}
+.log{font-size:11px;color:#a8cbb4;border-bottom:1px solid #193b29;padding:10px 0}
+@media(max-width:650px){.scene{height:470px}.grid{grid-template-columns:1fr}.marker{font-size:8px;padding:8px}.m1{left:3%}.m2{right:3%}.m3{left:3%}.m4{right:3%}.m5{left:40%}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">FARM <span>FUTURE LAB</span></div>
+<div><a href="index.html">HOME</a><a href="farm-map.html">FARM MAP</a><a href="technology.html">TECHNOLOGY</a></div>
+</nav>
+<main>
+<div class="eyebrow">DIGITAL FARM / CONTROL ENVIRONMENT</div>
+<h1>VIRTUAL <span>FARM.</span></h1>
+<p>Welcome to your interactive smart farm. Explore different farm zones and control the simulated agricultural environment.</p>
+
+<div class="controls">
+<button onclick="rotate(-10)">← ROTATE LEFT</button>
+<button onclick="rotate(10)">ROTATE RIGHT →</button>
+<button onclick="resetView()">RESET VIEW</button>
+<button onclick="toggleDay()">DAY / NIGHT</button>
+</div>
+
+<div class="scene" id="scene">
+<div class="sun" id="sun"></div>
+<div class="land" id="land"></div>
+<div class="field a"></div>
+<div class="field b"></div>
+<div class="greenhouse"></div>
+<div class="scan"></div>
+<button class="marker m1 active" onclick="zone(0,this)">01 / CROPS<small>Crop production</small></button>
+<button class="marker m2" onclick="zone(1,this)">02 / GREENHOUSE<small>Smart climate</small></button>
+<button class="marker m3" onclick="zone(2,this)">03 / WATER<small>Water reservoir</small></button>
+<button class="marker m4" onclick="zone(3,this)">04 / ENERGY<small>Solar energy</small></button>
+<button class="marker m5" onclick="zone(4,this)">05 / ROBOTICS<small>Automation</small></button>
+</div>
+
+<div class="grid">
+<section class="panel">
+<div class="eyebrow">FARM ZONE INFORMATION</div>
+<div class="zone-icon" id="icon">🌱</div>
+<div class="zone-name" id="name">CROP PRODUCTION</div>
+<p id="desc">Explore the crop production area and learn about modern cultivation systems.</p>
+<div class="data">
+<div><small>ZONE ID</small><strong id="zoneid">01</strong></div>
+<div><small>ZONE STATUS</small><strong>OPERATIONAL</strong></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="eyebrow">FARM ENVIRONMENT</div>
+<h2>SIMULATED TELEMETRY</h2>
+<div class="data">
+<div><small>TEMPERATURE</small><strong>28°C</strong></div>
+<div><small>HUMIDITY</small><strong>65%</strong></div>
+<div><small>WATER LEVEL</small><strong id="water">75%</strong></div>
+<div><small>ENERGY LEVEL</small><strong>82%</strong></div>
+</div>
+<p>Illustrative values only, not connected to real farm sensors.</p>
+</section>
+
+<section class="panel">
+<div class="eyebrow">SMART FARM CONTROL</div>
+<h2>OPERATING SYSTEMS</h2>
+<div class="switch"><span>💧 Smart Irrigation</span><button id="irrigation" onclick="toggle('irrigation')">OFF</button></div>
+<div class="switch"><span>🌬️ Ventilation</span><button id="ventilation" onclick="toggle('ventilation')">OFF</button></div>
+<div class="switch"><span>💡 Grow Lights</span><button id="lights" onclick="toggle('lights')">OFF</button></div>
+<div class="status" id="systemstatus">SYSTEM READY</div>
+</section>
+
+<section class="panel">
+<div class="eyebrow">FARM ACTIVITY</div>
+<h2>LIVE ACTIVITY LOG</h2>
+<div id="log"><div class="log">System initialised successfully.</div></div>
+<button style="margin-top:15px" onclick="addLog('Manual farm inspection completed.')">RUN FARM INSPECTION</button>
+</section>
+</div>
+<p style="margin-top:25px;font-size:10px">Educational prototype. All controls and environmental readings are simulated. No real equipment, sensors or irrigation systems are connected.</p>
+</main>
+<script>
+const zones=[
+["🌱","CROP PRODUCTION","01","Explore the crop production area and learn about modern cultivation systems."],
+["🏡","SMART GREENHOUSE","02","Explore a controlled growing environment with simulated climate management."],
+["💧","WATER RESERVOIR","03","Discover the water storage zone and learn about efficient irrigation."],
+["☀️","SOLAR ENERGY","04","Explore renewable energy concepts and solar-powered farming."],
+["🤖","ROBOTICS HUB","05","Discover automation concepts and the role of robotics in agriculture."]
+];
+function zone(i,b){
+document.querySelectorAll(".marker").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+document.getElementById("icon").textContent=zones[i][0];
+document.getElementById("name").textContent=zones[i][1];
+document.getElementById("zoneid").textContent=zones[i][2];
+document.getElementById("desc").textContent=zones[i][3];
+addLog("Explored "+zones[i][1]);
+}
+let angle=0;
+function rotate(n){
+angle+=n;
+document.getElementById("land").style.transform=`rotateX(55deg) rotateZ(${angle}deg)`;
+}
+function resetView(){
+angle=0;
+document.getElementById("land").style.transform="rotateX(55deg)";
+}
+let night=false;
+function toggleDay(){
+night=!night;
+document.getElementById("scene").style.background=night?"radial-gradient(ellipse at 50% 35%,#101c40,#050918 65%,#02040b)":"radial-gradient(ellipse at 50% 35%,#205c3e,#0b271b 55%,#050e09)";
+document.getElementById("sun").style.background=night?"#b9d7ff":"#c8ffb5";
+addLog(night?"Night environment activated.":"Day environment activated.");
+}
+function toggle(id){
+let b=document.getElementById(id);
+let on=b.textContent==="OFF";
+b.textContent=on?"ON":"OFF";
+b.style.background=on?"#235638":"#10251a";
+b.style.color=on?"#ffffff":"#8bffb7";
+document.getElementById("systemstatus").textContent="SYSTEM UPDATED";
+addLog(id.toUpperCase()+" "+(on?"ACTIVATED":"DEACTIVATED"));
+}
+function addLog(message){
+let log=document.getElementById("log");
+let entry=document.createElement("div");
+entry.className="log";
+entry.textContent=new Date().toLocaleTimeString()+" — "+message;
+log.prepend(entry);
+while(log.children.length>5)log.removeChild(log.lastChild);
+}
+</script>
+</body>
+</html>

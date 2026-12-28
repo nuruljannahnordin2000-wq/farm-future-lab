@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm Simulation Control Room</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=DM+Sans:wght@400;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#040b09;color:#eafff2;font-family:'DM Sans',sans-serif}
+nav{padding:18px 5%;background:#08150e;border-bottom:1px solid #20583b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{font:800 15px Orbitron}.logo span{color:#8bffb7}nav a{font-size:10px;color:#a9c4b3;text-decoration:none;margin-left:12px}
+main{max-width:1200px;margin:auto;padding:35px 4%}
+.eyebrow{font:10px Orbitron;color:#8bffb7;letter-spacing:3px}
+h1{font:clamp(32px,6vw,60px) Orbitron;margin:18px 0}h1 span{color:#8bffb7}
+p{font-size:12px;line-height:1.8;color:#91ac9a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}
+.panel{background:#0b1b13;border:1px solid #20583b;border-radius:12px;padding:22px}
+.panel h2{font:14px Orbitron}
+.control{margin:22px 0}
+.control label{display:flex;justify-content:space-between;font-size:11px;color:#c0dbc8}
+input[type=range]{width:100%;accent-color:#8bffb7;margin-top:13px}
+button{background:#173c27;border:1px solid #66c78b;color:#b7ffcb;border-radius:7px;padding:13px 18px;font-size:10px;font-weight:bold;cursor:pointer}
+.output{background:#102a1a;padding:20px;border-radius:10px;margin-top:15px}
+.score{font:38px Orbitron;color:#8bffb7}
+.bar{height:9px;background:#24432e;border-radius:10px;margin:15px 0;overflow:hidden}
+.bar div{height:100%;width:0;background:#8bffb7;transition:.5s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stat{padding:14px;background:#112b1b;border-radius:8px}
+.stat small{display:block;font-size:9px;color:#91ac9a}.stat strong{display:block;color:#8bffb7;font:17px Orbitron;margin-top:7px}
+.log{padding:12px 0;border-bottom:1px solid #21402d;font-size:11px;color:#b6d4bd}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="logo">FARM <span>FUTURE LAB</span></div><div><a href="index.html">HOME</a><a href="designer.html">DESIGNER</a><a href="technology.html">TECHNOLOGY</a><a href="dashboard.html">DASHBOARD</a></div></nav>
+<main>
+<div class="eyebrow">DIGITAL AGRICULTURE / EXPERIMENTAL ENGINE</div>
+<h1>FARM <span>SIMULATION.</span></h1>
+<p>Enter the simulation control room. Adjust environmental conditions and explore how different settings influence an illustrative farm indicator.</p>
+<div class="grid">
+<section class="panel">
+<div class="eyebrow">01 / ENVIRONMENT CONTROLS</div><h2>ADJUST PARAMETERS</h2>
+<div class="control"><label>Temperature <strong id="tv">28°C</strong></label><input id="temp" type="range" min="15" max="45" value="28" oninput="update()"></div>
+<div class="control"><label>Humidity <strong id="hv">65%</strong></label><input id="humidity" type="range" min="20" max="100" value="65" oninput="update()"></div>
+<div class="control"><label>Water Supply <strong id="wv">70%</strong></label><input id="water" type="range" min="0" max="100" value="70" oninput="update()"></div>
+<div class="control"><label>Energy Supply <strong id="ev">80%</strong></label><input id="energy" type="range" min="0" max="100" value="80" oninput="update()"></div>
+<button onclick="run()">RUN FARM SIMULATION →</button>
+<button onclick="reset()" style="margin-left:5px">RESET</button>
+</section>
+<section class="panel">
+<div class="eyebrow">02 / SIMULATION OUTPUT</div><h2>ENVIRONMENTAL INDICATOR</h2>
+<div class="output"><div class="score" id="score">--</div><small>ILLUSTRATIVE INDEX / 100</small><div class="bar"><div id="bar"></div></div><p id="result">Waiting for simulation...</p></div>
+<div class="stats">
+<div class="stat"><small>TEMPERATURE</small><strong id="ot">28°C</strong></div>
+<div class="stat"><small>HUMIDITY</small><strong id="oh">65%</strong></div>
+<div class="stat"><small>WATER</small><strong id="ow">70%</strong></div>
+<div class="stat"><small>ENERGY</small><strong id="oe">80%</strong></div>
+</div>
+</section>
+<section class="panel">
+<div class="eyebrow">03 / ANALYSIS</div><h2>SIMULATION OBSERVATIONS</h2><div id="analysis"><p>Run a simulation to generate observations.</p></div>
+</section>
+<section class="panel">
+<div class="eyebrow">04 / SYSTEM HISTORY</div><h2>ACTIVITY LOG</h2><div id="log"><div class="log">Simulation engine ready.</div></div>
+</section>
+</div>
+<p style="font-size:10px;margin-top:25px">Educational demonstration using simplified illustrative rules. This is not a validated crop model, agronomic recommendation or live sensor system.</p>
+</main>
+<script>
+function update(){
+let t=+temp.value,h=+humidity.value,w=+water.value,e=+energy.value;
+tv.textContent=t+"°C";hv.textContent=h+"%";wv.textContent=w+"%";ev.textContent=e+"%";
+}
+function run(){
+let t=+temp.value,h=+humidity.value,w=+water.value,e=+energy.value;
+let ts=Math.max(0,100-Math.abs(t-28)*5);
+let hs=Math.max(0,100-Math.abs(h-65)*1.5);
+let score=Math.round(ts*.30+hs*.20+w*.25+e*.25);
+document.getElementById("score").textContent=score;
+document.getElementById("bar").style.width=score+"%";
+document.getElementById("ot").textContent=t+"°C";
+document.getElementById("oh").textContent=h+"%";
+document.getElementById("ow").textContent=w+"%";
+document.getElementById("oe").textContent=e+"%";
+document.getElementById("result").textContent=score>=80?"Favourable simulated conditions.":score>=55?"Moderate simulated conditions.":"Some settings may need adjustment.";
+document.getElementById("analysis").innerHTML="<p>Temperature reference: "+ts+"/100</p><p>Humidity reference: "+hs+"/100</p><p>Water supply: "+w+"%</p><p>Energy supply: "+e+"%</p>";
+addLog("Simulation completed. Indicator "+score+"/100.");
+}
+function reset(){
+temp.value=28;humidity.value=65;water.value=70;energy.value=80;update();
+document.getElementById("score").textContent="--";
+document.getElementById("bar").style.width="0";
+document.getElementById("result").textContent="Waiting for simulation...";
+document.getElementById("analysis").innerHTML="<p>Run a simulation to generate observations.</p>";
+addLog("Simulation settings reset.");
+}
+function addLog(s){
+let el=document.createElement("div");el.className="log";el.textContent=new Date().toLocaleTimeString()+" — "+s;
+document.getElementById("log").prepend(el);
+}
+update();
+</script>
+</body>
+</html>

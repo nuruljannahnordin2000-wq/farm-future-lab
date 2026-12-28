@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Farm Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=DM+Sans:wght@400;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#040b09;color:#eafff2;font-family:'DM Sans',sans-serif}
+nav{padding:18px 5%;background:#08150e;border-bottom:1px solid #20583b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{font:800 15px Orbitron}.logo span{color:#8bffb7}nav a{font-size:10px;color:#a9c4b3;text-decoration:none;margin-left:12px}
+main{max-width:1200px;margin:auto;padding:35px 4%}
+.eyebrow{font:10px Orbitron;color:#8bffb7;letter-spacing:3px}
+h1{font:clamp(32px,6vw,58px) Orbitron;margin:18px 0}h1 span{color:#8bffb7}
+p{font-size:12px;line-height:1.8;color:#91ac9a}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:22px}
+.card{background:#0b1b13;border:1px solid #20583b;border-radius:12px;padding:18px}
+.card small{font-size:9px;color:#91ac9a}
+.card strong{display:block;font:25px Orbitron;color:#8bffb7;margin:13px 0}
+.card .icon{font-size:22px}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:15px;margin-top:18px}
+.panel{background:#0b1b13;border:1px solid #20583b;border-radius:12px;padding:20px}
+.panel h2{font:14px Orbitron}
+.bar{height:8px;background:#24432e;border-radius:10px;margin:12px 0 20px;overflow:hidden}
+.bar div{height:100%;background:#8bffb7}
+.row{display:flex;justify-content:space-between;font-size:11px;color:#b9d9c2}
+.log{padding:12px 0;border-bottom:1px solid #21402d;font-size:11px;color:#b6d4bd}
+button{background:#173c27;border:1px solid #66c78b;color:#b7ffcb;border-radius:7px;padding:12px 16px;font-size:10px;font-weight:bold;cursor:pointer}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<nav class="master-nav">
+  <a href="index.html" class="brand">FARM<span> FUTURE LAB</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="designer.html">DESIGNER</a>
+    <a href="technology.html">TECHNOLOGY</a>
+    <a href="simulation.html">SIMULATION</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="comparison.html">COMPARISON</a>
+    <a href="virtual-farm.html">VIRTUAL FARM</a>
+    <a href="farm-map.html">FARM MAP</a>
+    <a href="farm-assistant.html">AI ASSISTANT</a>
+  </div>
+</nav>
+
+<style>
+.master-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(3, 15, 11, .96);
+  border-bottom: 1px solid #a5ff3f55;
+  backdrop-filter: blur(18px);
+  font-family: Arial, sans-serif;
+}
+
+.master-nav .brand {
+  color: #f5fff0;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.master-nav .brand span {
+  color: #a5ff3f;
+}
+
+.master-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 13px;
+}
+
+.master-nav .nav-links a {
+  color: #c4d8ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.master-nav .nav-links a:hover {
+  color: #a5ff3f;
+  text-shadow: 0 0 12px #a5ff3f;
+}
+
+@media(max-width: 850px) {
+  .master-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .master-nav .nav-links {
+    justify-content: flex-start;
+  }
+}
+</style>
+<body>
+<nav><div class="logo">FARM <span>FUTURE LAB</span></div><div><a href="index.html">HOME</a><a href="virtual-farm.html">VIRTUAL FARM</a><a href="technology.html">TECHNOLOGY</a><a href="simulation.html">SIMULATION</a></div></nav>
+<main>
+<div class="eyebrow">CENTRAL MONITORING / DIGITAL FARM</div>
+<h1>SMART <span>DASHBOARD.</span></h1>
+<p>A central interface presenting illustrative agricultural indicators, system status and digital farm activity.</p>
+<div class="grid">
+<div class="card"><div class="icon">🌱</div><small>FARM PERFORMANCE</small><strong id="performance">86%</strong><small>DEMO INDICATOR</small></div>
+<div class="card"><div class="icon">💧</div><small>WATER EFFICIENCY</small><strong id="water">78%</strong><small>DEMO INDICATOR</small></div>
+<div class="card"><div class="icon">⚡</div><small>ENERGY EFFICIENCY</small><strong id="energy">72%</strong><small>DEMO INDICATOR</small></div>
+<div class="card"><div class="icon">🌿</div><small>CROP GROWTH</small><strong id="growth">90%</strong><small>DEMO INDICATOR</small></div>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="eyebrow">01 / SYSTEM PERFORMANCE</div><h2>OPERATIONAL OVERVIEW</h2>
+<div class="row"><span>Crop production indicator</span><strong>86%</strong></div><div class="bar"><div style="width:86%"></div></div>
+<div class="row"><span>Water management indicator</span><strong>78%</strong></div><div class="bar"><div style="width:78%"></div></div>
+<div class="row"><span>Energy system indicator</span><strong>72%</strong></div><div class="bar"><div style="width:72%"></div></div>
+<div class="row"><span>Growth indicator</span><strong>90%</strong></div><div class="bar"><div style="width:90%"></div></div>
+</section>
+<section class="panel">
+<div class="eyebrow">02 / FARM PROFILE</div><h2>YOUR FARM</h2>
+<p id="farmname">MY DIGITAL FARM</p>
+<div class="row"><span>Farming system</span><strong id="system">SMART FARM</strong></div><br>
+<div class="row"><span>Farm area</span><strong id="area">10 HA</strong></div><br>
+<div class="row"><span>Dashboard status</span><strong style="color:#8bffb7">DEMO MODE</strong></div>
+<button onclick="loadFarm()" style="margin-top:20px">REFRESH FARM PROFILE</button>
+</section>
+<section class="panel">
+<div class="eyebrow">03 / ENVIRONMENT</div><h2>SIMULATED TELEMETRY</h2>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card"><small>TEMPERATURE</small><strong>28°C</strong></div>
+<div class="card"><small>HUMIDITY</small><strong>65%</strong></div>
+<div class="card"><small>WATER LEVEL</small><strong>75%</strong></div>
+<div class="card"><small>ENERGY</small><strong>82%</strong></div>
+</div>
+</section>
+<section class="panel">
+<div class="eyebrow">04 / ACTIVITY MONITOR</div><h2>SYSTEM ACTIVITY</h2>
+<div id="log"><div class="log">Dashboard initialised.</div><div class="log">Demo indicators loaded.</div><div class="log">Monitoring interface ready.</div></div>
+</section>
+</div>
+<p style="font-size:10px;margin-top:25px">All displayed performance values are illustrative demonstration data, not actual farm measurements, live IoT readings or verified crop predictions.</p>
+</main>
+<script>
+function loadFarm(){
+let d=JSON.parse(localStorage.getItem("farmFutureLabData")||"{}");
+document.getElementById("farmname").textContent=d.name||"MY DIGITAL FARM";
+document.getElementById("system").textContent=d.system||"SMART FARM";
+document.getElementById("area").textContent=(d.size||10)+" HA";
+let el=document.createElement("div");el.className="log";el.textContent=new Date().toLocaleTimeString()+" — Farm profile refreshed.";
+document.getElementById("log").prepend(el);
+}
+loadFarm();
+</script>
+</body>
+</html>

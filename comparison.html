@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm Battle | Farm Future Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=DM+Sans:wght@400;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#040b09;color:#eafff2;font-family:'DM Sans',sans-serif}
+nav{padding:18px 5%;background:#08150e;border-bottom:1px solid #20583b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{font:800 15px Orbitron}.logo span{color:#8bffb7}nav a{font-size:10px;color:#a9c4b3;text-decoration:none;margin-left:12px}
+main{max-width:1200px;margin:auto;padding:35px 4%}
+.eyebrow{font:10px Orbitron;color:#8bffb7;letter-spacing:3px}
+h1{font:clamp(32px,6vw,60px) Orbitron;margin:18px 0}h1 span{color:#8bffb7}
+p{font-size:12px;line-height:1.8;color:#91ac9a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}
+.panel{background:#0b1b13;border:1px solid #20583b;border-radius:12px;padding:22px}
+.panel h2{font:14px Orbitron;color:#aaffc2}
+label{display:block;font-size:11px;margin:15px 0 7px;color:#b9d9c2}
+input,select{width:100%;padding:12px;background:#10251a;border:1px solid #326b49;color:white;border-radius:7px}
+button{margin-top:20px;padding:14px 20px;background:#173c27;border:1px solid #66c78b;color:#b7ffcb;border-radius:7px;font-size:10px;font-weight:bold;cursor:pointer}
+.result{margin-top:20px;background:#102a1a;border:1px solid #286b49;padding:20px;border-radius:10px}
+.score{font:38px Orbitron;color:#8bffb7}
+.bar{height:8px;background:#24432e;border-radius:10px;margin:12px 0 20px;overflow:hidden}
+.bar div{height:100%;background:#8bffb7;width:0;transition:.4s}
+.winner{font:18px Orbitron;color:#8bffb7;margin-top:18px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{background:#10281a;padding:15px;border-radius:8px;margin-top:10px}
+.metric strong{color:#8bffb7}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<nav class="master-nav">
+  <a href="index.html" class="brand">FARM<span> FUTURE LAB</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="designer.html">DESIGNER</a>
+    <a href="technology.html">TECHNOLOGY</a>
+    <a href="simulation.html">SIMULATION</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="comparison.html">COMPARISON</a>
+    <a href="virtual-farm.html">VIRTUAL FARM</a>
+    <a href="farm-map.html">FARM MAP</a>
+    <a href="farm-assistant.html">AI ASSISTANT</a>
+  </div>
+</nav>
+
+<style>
+.master-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(3, 15, 11, .96);
+  border-bottom: 1px solid #a5ff3f55;
+  backdrop-filter: blur(18px);
+  font-family: Arial, sans-serif;
+}
+
+.master-nav .brand {
+  color: #f5fff0;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.master-nav .brand span {
+  color: #a5ff3f;
+}
+
+.master-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 13px;
+}
+
+.master-nav .nav-links a {
+  color: #c4d8ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.master-nav .nav-links a:hover {
+  color: #a5ff3f;
+  text-shadow: 0 0 12px #a5ff3f;
+}
+
+@media(max-width: 850px) {
+  .master-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .master-nav .nav-links {
+    justify-content: flex-start;
+  }
+}
+</style>
+<body>
+<nav><div class="logo">FARM <span>FUTURE LAB</span></div><div><a href="index.html">HOME</a><a href="designer.html">DESIGNER</a><a href="technology.html">TECHNOLOGY</a><a href="dashboard.html">DASHBOARD</a></div></nav>
+<main>
+<div class="eyebrow">AGRICULTURAL SYSTEM ANALYSIS</div>
+<h1>FARM <span>BATTLE.</span></h1>
+<p>Compare two conceptual farming systems using the same simplified demonstration criteria. Explore how technology choices affect the illustrative comparison score.</p>
+<div class="grid">
+<section class="panel">
+<div class="eyebrow">01 / FARM A</div><h2>FIRST FARM</h2>
+<label>Farm Name</label><input id="nameA" value="FUTURE FARM A">
+<label>Farming System</label>
+<select id="systemA"><option>Smart Greenhouse</option><option>Vertical Farming</option><option>Hydroponics</option><option>Traditional Farming</option><option>Integrated Farming</option></select>
+<label>Technology Level</label>
+<select id="techA"><option value="95">Advanced Technology</option><option value="75">Moderate Technology</option><option value="45">Basic Technology</option></select>
+<label>Water Management</label>
+<select id="waterA"><option value="95">High</option><option value="70">Moderate</option><option value="40">Low</option></select>
+</section>
+<section class="panel">
+<div class="eyebrow">02 / FARM B</div><h2>SECOND FARM</h2>
+<label>Farm Name</label><input id="nameB" value="FUTURE FARM B">
+<label>Farming System</label>
+<select id="systemB"><option>Traditional Farming</option><option>Smart Greenhouse</option><option>Vertical Farming</option><option>Hydroponics</option><option>Integrated Farming</option></select>
+<label>Technology Level</label>
+<select id="techB"><option value="45">Basic Technology</option><option value="75">Moderate Technology</option><option value="95">Advanced Technology</option></select>
+<label>Water Management</label>
+<select id="waterB"><option value="40">Low</option><option value="70">Moderate</option><option value="95">High</option></select>
+</section>
+</div>
+<button onclick="compare()">RUN FARM COMPARISON →</button>
+<section class="panel" style="margin-top:20px">
+<div class="eyebrow">03 / COMPARISON RESULTS</div><h2>PERFORMANCE ARENA</h2>
+<div class="comparison">
+<div class="result"><h2 id="outA">FARM A</h2><div class="score" id="scoreA">--</div><div class="bar"><div id="barA"></div></div><p id="detailsA">Waiting for comparison.</p></div>
+<div class="result"><h2 id="outB">FARM B</h2><div class="score" id="scoreB">--</div><div class="bar"><div id="barB"></div></div><p id="detailsB">Waiting for comparison.</p></div>
+</div>
+<div class="winner" id="winner">AWAITING RESULTS</div>
+<div id="analysis" style="font-size:11px;color:#a9c4b3;margin-top:15px"></div>
+</section>
+<p style="font-size:10px;margin-top:25px">Educational comparison only. Scores are generated from simplified user-selected demo weights. They do not represent verified farm productivity, profitability or sustainability.</p>
+</main>
+<script>
+function compare(){
+let a=Math.round(+document.getElementById("techA").value*.5+ +document.getElementById("waterA").value*.5);
+let b=Math.round(+document.getElementById("techB").value*.5+ +document.getElementById("waterB").value*.5);
+let na=document.getElementById("nameA").value||"FARM A";
+let nb=document.getElementById("nameB").value||"FARM B";
+document.getElementById("outA").textContent=na.toUpperCase();
+document.getElementById("outB").textContent=nb.toUpperCase();
+document.getElementById("scoreA").textContent=a;
+document.getElementById("scoreB").textContent=b;
+document.getElementById("barA").style.width=a+"%";
+document.getElementById("barB").style.width=b+"%";
+document.getElementById("detailsA").textContent=document.getElementById("systemA").value+" | "+document.getElementById("techA").selectedOptions[0].text+" | "+document.getElementById("waterA").selectedOptions[0].text+" water management";
+document.getElementById("detailsB").textContent=document.getElementById("systemB").value+" | "+document.getElementById("techB").selectedOptions[0].text+" | "+document.getElementById("waterB").selectedOptions[0].text+" water management";
+document.getElementById("winner").textContent=a===b?"RESULT: BOTH FARMS HAVE THE SAME DEMO SCORE":a>b?"🏆 DEMO WINNER: "+na.toUpperCase():"🏆 DEMO WINNER: "+nb.toUpperCase();
+document.getElementById("analysis").textContent="The demonstration score uses technology level and water management, weighted equally. The result is not a real-world ranking.";
+}
+</script>
+</body>
+</html>

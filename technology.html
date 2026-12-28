@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology Universe | Farm Future Lab</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#040b09;color:#eafff2;font-family:'DM Sans',sans-serif}
+nav{padding:18px 5%;background:#08150e;border-bottom:1px solid #1c5941;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font:800 15px Orbitron}.logo span{color:#8bffb7}
+nav a{font-size:10px;color:#a9c4b3;text-decoration:none;margin-left:14px}
+main{max-width:1250px;margin:auto;padding:38px 4% 75px}
+.eyebrow{font:10px Orbitron;color:#8bffb7;letter-spacing:3px}
+h1{font:clamp(34px,6vw,65px) Orbitron;margin:18px 0}
+h1 span{color:#8bffb7;text-shadow:0 0 30px #76ffb555}
+p{font-size:12px;line-height:1.8;color:#91ac9a}
+.hero{border:1px solid #246b49;border-radius:15px;padding:35px;background:radial-gradient(circle at 85% 20%,#20583c,#091a11 55%);position:relative;overflow:hidden}
+.hero:after{content:"TECHNOLOGY / INNOVATION / FUTURE";font:10px Orbitron;letter-spacing:3px;color:#7affb4;display:block;margin-top:35px}
+.hero-symbol{position:absolute;right:7%;top:28%;font-size:100px;filter:drop-shadow(0 0 20px #65ffad);opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.card{background:#0b1b13;border:1px solid #1d5137;border-radius:12px;padding:20px;transition:.25s}
+.card:hover{border-color:#8bffb7;transform:translateY(-4px);box-shadow:0 0 25px #5cff9c20}
+.card .icon{font-size:35px}
+.card h2{font:13px Orbitron;color:#a3ffbd;margin:14px 0 8px}
+.card p{font-size:11px;min-height:55px}
+button{background:#122c1d;border:1px solid #347a51;color:#a4ffc0;border-radius:7px;padding:11px 14px;font-size:10px;font-weight:800;cursor:pointer}
+button:hover{background:#245c37}
+button.active{background:#327c4b;color:white}
+.panel{margin-top:20px;background:#0b1b13;border:1px solid #1d5137;border-radius:13px;padding:23px}
+.panel h2{font:15px Orbitron}
+.experiment{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.control-row{margin:18px 0}
+.control-row label{font-size:11px;color:#b9d9c2;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:#8bffb7;margin-top:12px}
+.output{background:#112b1b;border:1px solid #286b42;padding:18px;border-radius:10px;margin-top:15px}
+.output strong{font:22px Orbitron;color:#8bffb7}
+.output small{display:block;color:#91ac9a;margin-top:7px;font-size:10px}
+.progress{height:7px;background:#213c2a;border-radius:20px;margin:15px 0;overflow:hidden}
+.progress div{height:100%;background:#8bffb7;width:65%;transition:.4s}
+.network{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:25px 5px}
+.node{border:1px solid #4eae73;background:#10281a;padding:18px 12px;text-align:center;border-radius:10px;min-width:110px;font-size:10px;color:#a9ffc1}
+.arrow{color:#8bffb7;font-size:20px}
+.log{font-size:11px;color:#b0c9b7;padding:11px 0;border-bottom:1px solid #203d2b}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#112b1b;padding:15px;border-radius:8px}
+.stat strong{font:20px Orbitron;color:#8bffb7;display:block}
+.stat small{font-size:9px;color:#91ac9a}
+.search{width:100%;padding:13px;background:#0b1b13;border:1px solid #326d48;border-radius:8px;color:white;margin:20px 0}
+@media(max-width:750px){.grid{grid-template-columns:1fr 1fr}.experiment{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero-symbol{font-size:65px;right:4%}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.hero-symbol{opacity:.25}}
+</style>
+</head>
+<nav class="master-nav">
+  <a href="index.html" class="brand">FARM<span> FUTURE LAB</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="designer.html">DESIGNER</a>
+    <a href="technology.html">TECHNOLOGY</a>
+    <a href="simulation.html">SIMULATION</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="comparison.html">COMPARISON</a>
+    <a href="virtual-farm.html">VIRTUAL FARM</a>
+    <a href="farm-map.html">FARM MAP</a>
+    <a href="farm-assistant.html">AI ASSISTANT</a>
+  </div>
+</nav>
+
+<style>
+.master-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(3, 15, 11, .96);
+  border-bottom: 1px solid #a5ff3f55;
+  backdrop-filter: blur(18px);
+  font-family: Arial, sans-serif;
+}
+
+.master-nav .brand {
+  color: #f5fff0;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.master-nav .brand span {
+  color: #a5ff3f;
+}
+
+.master-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 13px;
+}
+
+.master-nav .nav-links a {
+  color: #c4d8ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.master-nav .nav-links a:hover {
+  color: #a5ff3f;
+  text-shadow: 0 0 12px #a5ff3f;
+}
+
+@media(max-width: 850px) {
+  .master-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .master-nav .nav-links {
+    justify-content: flex-start;
+  }
+}
+</style>
+<body>
+<nav>
+<div class="logo">FARM <span>FUTURE LAB</span></div>
+<div>
+<a href="index.html">HOME</a>
+<a href="virtual-farm.html">VIRTUAL FARM</a>
+<a href="farm-map.html">FARM MAP</a>
+<a href="dashboard.html">DASHBOARD</a>
+</div>
+</nav>
+
+<main>
+<section class="hero">
+<div class="eyebrow">NEXT GENERATION AGRICULTURE</div>
+<h1>TECHNOLOGY <span>UNIVERSE.</span></h1>
+<p>Discover the technologies transforming modern agriculture. Explore intelligent systems, automation, digital monitoring and sustainable farming innovation.</p>
+<div class="hero-symbol">⚙️</div>
+</section>
+
+<div style="margin-top:35px">
+<div class="eyebrow">01 / TECHNOLOGY DATABASE</div>
+<h2 style="font:18px Orbitron">EXPLORE INNOVATIONS</h2>
+<p>Select any technology to discover its purpose and agricultural applications.</p>
+<input class="search" id="search" placeholder="Search technology..." oninput="filterCards()">
+<div class="grid" id="cards">
+<div class="card" data-name="AI Crop Intelligence">
+<div class="icon">🧠</div><h2>AI CROP INTELLIGENCE</h2>
+<p>Explore how AI concepts can support crop observation and decision-making.</p>
+<button onclick="showTech(0)">EXPLORE SYSTEM →</button>
+</div>
+<div class="card" data-name="Drone Surveillance">
+<div class="icon">🚁</div><h2>DRONE SURVEILLANCE</h2>
+<p>Discover aerial monitoring concepts for agricultural land and crop observation.</p>
+<button onclick="showTech(1)">EXPLORE SYSTEM →</button>
+</div>
+<div class="card" data-name="Agricultural Robotics">
+<div class="icon">🤖</div><h2>AGRICULTURAL ROBOTICS</h2>
+<p>Learn how robotic systems can support repetitive agricultural operations.</p>
+<button onclick="showTech(2)">EXPLORE SYSTEM →</button>
+</div>
+<div class="card" data-name="Smart Irrigation">
+<div class="icon">💧</div><h2>SMART IRRIGATION</h2>
+<p>Explore automated water management and irrigation monitoring concepts.</p>
+<button onclick="showTech(3)">EXPLORE SYSTEM →</button>
+</div>
+<div class="card" data-name="IoT Agriculture">
+<div class="icon">📡</div><h2>IoT AGRICULTURE</h2>
+<p>Understand how connected devices can exchange agricultural information.</p>
+<button onclick="showTech(4)">EXPLORE SYSTEM →</button>
+</div>
+<div class="card" data-name="Solar Farming">
+<div class="icon">☀️</div><h2>SOLAR FARMING</h2>
+<p>Discover renewable energy concepts for sustainable farm operations.</p>
+<button onclick="showTech(5)">EXPLORE SYSTEM →</button>
+</div>
+</div>
+</div>
+
+<section class="panel" id="detail">
+<div class="eyebrow">02 / SYSTEM INFORMATION</div>
+<h2 id="detailTitle">SELECT A TECHNOLOGY</h2>
+<p id="detailDesc">Select a technology card above to reveal its information.</p>
+<div class="stats">
+<div class="stat"><strong id="purpose">---</strong><small>MAIN PURPOSE</small></div>
+<div class="stat"><strong id="category">---</strong><small>CATEGORY</small></div>
+<div class="stat"><strong id="application">---</strong><small>APPLICATION</small></div>
+<div class="stat"><strong id="status">READY</strong><small>DEMO STATUS</small></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="eyebrow">03 / INTERACTIVE TECHNOLOGY LAB</div>
+<h2>SMART SYSTEM SIMULATOR</h2>
+<p>Adjust the settings and run a simplified educational demonstration.</p>
+<div class="experiment">
+<div>
+<div class="control-row">
+<label>Water Supply <strong id="waterVal">70%</strong></label>
+<input type="range" id="water" min="0" max="100" value="70" oninput="updateVal('water','waterVal')">
+</div>
+<div class="control-row">
+<label>Temperature <strong id="tempVal">28°C</strong></label>
+<input type="range" id="temp" min="15" max="45" value="28" oninput="updateVal('temp','tempVal','°C')">
+</div>
+<div class="control-row">
+<label>Energy Supply <strong id="energyVal">80%</strong></label>
+<input type="range" id="energy" min="0" max="100" value="80" oninput="updateVal('energy','energyVal')">
+</div>
+<button onclick="runSimulation()">RUN SYSTEM SIMULATION →</button>
+</div>
+<div class="output">
+<div class="eyebrow">DEMO SYSTEM INDICATOR</div>
+<strong id="score">-- / 100</strong>
+<div class="progress"><div id="bar"></div></div>
+<p id="result">Waiting for simulation input.</p>
+<small>Illustrative rule-based result, not a validated prediction or actual farm measurement.</small>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="eyebrow">04 / CONNECTED FARM ECOSYSTEM</div>
+<h2>HOW TECHNOLOGY CONNECTS</h2>
+<p>A conceptual overview of how different digital farming technologies can work together.</p>
+<div class="network">
+<div class="node">📡<br>IoT SENSORS</div>
+<div class="arrow">→</div>
+<div class="node">🧠<br>AI ANALYSIS</div>
+<div class="arrow">→</div>
+<div class="node">⚙️<br>SMART CONTROL</div>
+<div class="arrow">→</div>
+<div class="node">🌱<br>FARM OPERATIONS</div>
+</div>
+</section>
+
+<section class="panel">
+<div class="eyebrow">05 / SYSTEM ACTIVITY</div>
+<h2>TECHNOLOGY ACTIVITY LOG</h2>
+<div id="log"><div class="log">Technology Universe initialised.</div></div>
+</section>
+
+<p style="font-size:10px;margin-top:25px">Educational prototype. Simulations use simplified illustrative rules. No actual AI model, live IoT network, drone, robot or farm equipment is connected.</p>
+</main>
+
+<script>
+const tech=[
+["AI CROP INTELLIGENCE","Artificial intelligence concepts can help analyse agricultural information and support crop monitoring decisions.","AI","MONITORING","CROP DATA"],
+["DRONE SURVEILLANCE","Agricultural drones can capture aerial images and support land observation and farm monitoring.","AERIAL","MONITORING","FARM LAND"],
+["AGRICULTURAL ROBOTICS","Robotic technologies can support repetitive tasks such as crop handling and selected farm operations.","ROBOTICS","AUTOMATION","OPERATIONS"],
+["SMART IRRIGATION","Smart irrigation concepts use information about water needs to support more organised irrigation decisions.","WATER","MANAGEMENT","IRRIGATION"],
+["IoT AGRICULTURE","Connected devices can collect and exchange information to support digital farm monitoring.","NETWORK","CONNECTIVITY","SENSORS"],
+["SOLAR FARMING","Solar energy systems can provide renewable electricity for selected farm applications.","ENERGY","SUSTAINABILITY","POWER"]
+];
+function showTech(i){
+let t=tech[i];
+document.getElementById("detailTitle").textContent=t[0];
+document.getElementById("detailDesc").textContent=t[1];
+document.getElementById("purpose").textContent=t[2];
+document.getElementById("category").textContent=t[3];
+document.getElementById("application").textContent=t[4];
+document.getElementById("status").textContent="DEMO";
+addLog("Explored "+t[0]);
+document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function filterCards(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(c=>{
+c.style.display=c.dataset.name.toLowerCase().includes(q)?"block":"none";
+});
+}
+function updateVal(id,out,suffix="%"){
+let v=document.getElementById(id).value;
+document.getElementById(out).textContent=v+suffix;
+}
+function runSimulation(){
+let w=+document.getElementById("water").value;
+let t=+document.getElementById("temp").value;
+let e=+document.getElementById("energy").value;
+let tempScore=Math.max(0,100-Math.abs(t-28)*5);
+let score=Math.round(w*.35+tempScore*.35+e*.30);
+document.getElementById("score").textContent=score+" / 100";
+document.getElementById("bar").style.width=score+"%";
+document.getElementById("result").textContent=score>=80?"Demonstration indicator: favourable simulated conditions.":score>=55?"Demonstration indicator: some settings may need adjustment.":"Demonstration indicator: review the selected settings.";
+addLog("System simulation completed. Indicator: "+score+"/100");
+}
+function addLog(message){
+let log=document.getElementById("log");
+let item=document.createElement("div");
+item.className="log";
+item.textContent=new Date().toLocaleTimeString()+" — "+message;
+log.prepend(item);
+while(log.children.length>6)log.removeChild(log.lastChild);
+}
+</script>
+</body>
+</html>

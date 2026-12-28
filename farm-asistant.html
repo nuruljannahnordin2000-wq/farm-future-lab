@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm Assistant | Farm Future Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#07130e;color:#f3f8f2;min-height:100vh}
+nav{padding:22px 7%;border-bottom:1px solid #294332;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:19px;font-weight:900;color:#b8f36b}
+nav a{color:#b7c6ba;text-decoration:none;font-size:11px;margin-left:15px}
+main{max-width:1000px;margin:auto;padding:65px 7%}
+.tag{color:#b8f36b;font-size:11px;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(40px,7vw,65px);margin:17px 0;line-height:1.05}
+h1 span{color:#b8f36b}
+.intro{color:#9cac9e;line-height:1.7;max-width:650px}
+.assistant{margin-top:40px;background:#102219;border:1px solid #294332;border-radius:18px;padding:30px}
+.bothead{display:flex;align-items:center;gap:15px;border-bottom:1px solid #294332;padding-bottom:22px}
+.boticon{width:55px;height:55px;border-radius:14px;background:#b8f36b;color:#102015;display:grid;place-items:center;font-size:27px}
+.bothead h2{font-size:19px}
+.bothead p{font-size:12px;color:#91a195;margin-top:6px}
+label{display:block;color:#b8f36b;font-size:12px;margin:25px 0 10px}
+select{width:100%;padding:15px;background:#09170f;color:white;border:1px solid #385342;border-radius:8px;font-size:14px}
+button{margin-top:20px;padding:15px 23px;background:#b8f36b;color:#102015;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+button:hover{background:#d2ff94}
+.answer{display:none;margin-top:25px;padding:24px;background:#09170f;border:1px solid #385342;border-radius:12px}
+.answer h3{color:#b8f36b;margin-bottom:15px}
+.answer p{color:#c3d0c5;line-height:1.8;font-size:14px}
+.answer ul{padding-left:20px;color:#c3d0c5;line-height:1.9;font-size:14px;margin-top:12px}
+.note{margin-top:22px;color:#819488;font-size:11px;line-height:1.7}
+footer{margin-top:60px;border-top:1px solid #294332;padding:25px 7%;color:#819488;font-size:11px}
+@media(max-width:650px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 10px 0 0;display:inline-block}.assistant{padding:20px}}
+</style>
+</head>
+<nav class="master-nav">
+  <a href="index.html" class="brand">FARM<span> FUTURE LAB</span></a>
+
+  <div class="nav-links">
+    <a href="index.html">HOME</a>
+    <a href="designer.html">DESIGNER</a>
+    <a href="technology.html">TECHNOLOGY</a>
+    <a href="simulation.html">SIMULATION</a>
+    <a href="dashboard.html">DASHBOARD</a>
+    <a href="comparison.html">COMPARISON</a>
+    <a href="virtual-farm.html">VIRTUAL FARM</a>
+    <a href="farm-map.html">FARM MAP</a>
+    <a href="farm-assistant.html">AI ASSISTANT</a>
+  </div>
+</nav>
+
+<style>
+.master-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 17px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(3, 15, 11, .96);
+  border-bottom: 1px solid #a5ff3f55;
+  backdrop-filter: blur(18px);
+  font-family: Arial, sans-serif;
+}
+
+.master-nav .brand {
+  color: #f5fff0;
+  font-size: 17px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.master-nav .brand span {
+  color: #a5ff3f;
+}
+
+.master-nav .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 13px;
+}
+
+.master-nav .nav-links a {
+  color: #c4d8ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.master-nav .nav-links a:hover {
+  color: #a5ff3f;
+  text-shadow: 0 0 12px #a5ff3f;
+}
+
+@media(max-width: 850px) {
+  .master-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .master-nav .nav-links {
+    justify-content: flex-start;
+  }
+}
+</style>
+<body>
+<nav>
+ <div class="logo">FARM FUTURE LAB.</div>
+ <div>
+  <a href="index.html">HOME</a>
+  <a href="technology.html">TECHNOLOGY</a>
+  <a href="simulation.html">SIMULATION</a>
+  <a href="farm-map.html">FARM MAP</a>
+ </div>
+</nav>
+
+<main>
+ <div class="tag">DIGITAL AGRICULTURE / 03</div>
+ <h1>YOUR FARM<br><span>ASSISTANT.</span></h1>
+ <p class="intro">Explore educational farming recommendations by selecting a crop-related challenge. Discover possible causes and suitable technologies for further investigation.</p>
+
+ <section class="assistant">
+  <div class="bothead">
+   <div class="boticon">✦</div>
+   <div>
+    <h2>FARM KNOWLEDGE ASSISTANT</h2>
+    <p>ONLINE · EDUCATIONAL PROTOTYPE</p>
+   </div>
+  </div>
+
+  <label for="problem">SELECT A FARM CHALLENGE</label>
+  <select id="problem">
+   <option value="">Choose a challenge...</option>
+   <option value="water">Water management</option>
+   <option value="pest">Pest infestation</option>
+   <option value="temperature">High temperature</option>
+   <option value="growth">Slow crop growth</option>
+   <option value="energy">High energy usage</option>
+  </select>
+
+  <button onclick="getAdvice()">GENERATE RECOMMENDATION ↗</button>
+
+  <div class="answer" id="answer">
+   <h3 id="answerTitle"></h3>
+   <p id="answerText"></p>
+   <ul id="answerList"></ul>
+  </div>
+
+  <p class="note">NOTE: Recommendations are general educational suggestions, not a diagnosis. Check crop species, growing conditions and local agricultural guidance before making farm-management decisions.</p>
+ </section>
+</main>
+
+<footer>FARM FUTURE LAB. · FPA405 PROJECT</footer>
+
+<script>
+const advice={
+ water:{
+  title:"💧 WATER MANAGEMENT",
+  text:"Inconsistent water supply may affect crop development. Review how water is stored and distributed.",
+  steps:["Check the irrigation schedule.","Inspect pipes and connections for leaks.","Explore drip irrigation or soil-moisture monitoring."]
+ },
+ pest:{
+  title:"🐛 PEST MANAGEMENT",
+  text:"Pest activity should be identified before choosing a control method.",
+  steps:["Inspect affected plants regularly.","Identify the pest and record affected areas.","Explore integrated pest management and seek local agricultural advice."]
+ },
+ temperature:{
+  title:"🌡️ TEMPERATURE CONTROL",
+  text:"High temperatures may create stress for some crops, depending on their species and growth stage.",
+  steps:["Observe temperature patterns.","Check ventilation and shading.","Explore a smart greenhouse monitoring system."]
+ },
+ growth:{
+  title:"🌱 CROP GROWTH",
+  text:"Slow growth can have several causes, including nutrient, water, light or environmental conditions.",
+  steps:["Observe leaf and root conditions.","Review water and nutrient management.","Check whether light and growing conditions suit the crop."]
+ },
+ energy:{
+  title:"☀️ ENERGY MANAGEMENT",
+  text:"Farm energy use can be reviewed to identify opportunities for better efficiency.",
+  steps:["List equipment and operating hours.","Review unnecessary energy usage.","Explore energy-efficient equipment and solar energy."]
+ }
+};
+
+function getAdvice(){
+ const selected=document.getElementById("problem").value;
+ const result=document.getElementById("answer");
+
+ if(!selected){
+  alert("Please select a farm challenge first.");
+  return;
+ }
+
+ const item=advice[selected];
+ document.getElementById("answerTitle").textContent=item.title;
+ document.getElementById("answerText").textContent=item.text;
+
+ const list=document.getElementById("answerList");
+ list.innerHTML="";
+ item.steps.forEach(step=>{
+  const li=document.createElement("li");
+  li.textContent=step;
+  list.appendChild(li);
+ });
+
+ result.style.display="block";
+ result.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>

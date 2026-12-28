@@ -3,216 +3,472 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Farm Assistant | Farm Future Lab</title>
+<title>FARM FUTURE LAB | AI Assistant</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#07130e;color:#f3f8f2;min-height:100vh}
-nav{padding:22px 7%;border-bottom:1px solid #294332;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-size:19px;font-weight:900;color:#b8f36b}
-nav a{color:#b7c6ba;text-decoration:none;font-size:11px;margin-left:15px}
-main{max-width:1000px;margin:auto;padding:65px 7%}
-.tag{color:#b8f36b;font-size:11px;letter-spacing:4px;font-weight:bold}
-h1{font-size:clamp(40px,7vw,65px);margin:17px 0;line-height:1.05}
-h1 span{color:#b8f36b}
-.intro{color:#9cac9e;line-height:1.7;max-width:650px}
-.assistant{margin-top:40px;background:#102219;border:1px solid #294332;border-radius:18px;padding:30px}
-.bothead{display:flex;align-items:center;gap:15px;border-bottom:1px solid #294332;padding-bottom:22px}
-.boticon{width:55px;height:55px;border-radius:14px;background:#b8f36b;color:#102015;display:grid;place-items:center;font-size:27px}
-.bothead h2{font-size:19px}
-.bothead p{font-size:12px;color:#91a195;margin-top:6px}
-label{display:block;color:#b8f36b;font-size:12px;margin:25px 0 10px}
-select{width:100%;padding:15px;background:#09170f;color:white;border:1px solid #385342;border-radius:8px;font-size:14px}
-button{margin-top:20px;padding:15px 23px;background:#b8f36b;color:#102015;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
-button:hover{background:#d2ff94}
-.answer{display:none;margin-top:25px;padding:24px;background:#09170f;border:1px solid #385342;border-radius:12px}
-.answer h3{color:#b8f36b;margin-bottom:15px}
-.answer p{color:#c3d0c5;line-height:1.8;font-size:14px}
-.answer ul{padding-left:20px;color:#c3d0c5;line-height:1.9;font-size:14px;margin-top:12px}
-.note{margin-top:22px;color:#819488;font-size:11px;line-height:1.7}
-footer{margin-top:60px;border-top:1px solid #294332;padding:25px 7%;color:#819488;font-size:11px}
-@media(max-width:650px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 10px 0 0;display:inline-block}.assistant{padding:20px}}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#050d0a;
+  --panel:#0b1913;
+  --green:#a5ff4f;
+  --cyan:#39f5dc;
+  --muted:#8da99a;
+  --border:rgba(165,255,79,.17);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  min-height:100vh;
+  color:#edfff3;
+  font-family:Inter,sans-serif;
+  background:
+    radial-gradient(ellipse at 80% 10%,#123a29 0,transparent 35%),
+    radial-gradient(ellipse at 10% 80%,#102c20 0,transparent 35%),
+    var(--bg);
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.16;
+  background-image:
+    linear-gradient(rgba(165,255,79,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(165,255,79,.08) 1px,transparent 1px);
+  background-size:45px 45px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+
+header {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 6%;
+  border-bottom:1px solid var(--border);
+  background:rgba(4,14,9,.8);
+  backdrop-filter:blur(16px);
+}
+
+.logo {
+  font-family:Orbitron,sans-serif;
+  font-size:16px;
+  font-weight:800;
+  color:var(--green);
+  letter-spacing:2px;
+}
+
+.logo span {color:var(--cyan)}
+
+.back {
+  color:var(--green);
+  text-decoration:none;
+  font-size:12px;
+  border:1px solid var(--border);
+  padding:10px 16px;
+  border-radius:8px;
+}
+
+main {
+  position:relative;
+  z-index:1;
+  max-width:1200px;
+  margin:auto;
+  padding:42px 22px;
+}
+
+.hero {text-align:center;margin-bottom:32px}
+
+.eyebrow {
+  color:var(--cyan);
+  font-family:Orbitron,sans-serif;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-bottom:14px;
+}
+
+h1 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(27px,5vw,48px);
+  line-height:1.2;
+  color:var(--green);
+  text-shadow:0 0 25px rgba(165,255,79,.25);
+}
+
+.hero p {
+  color:var(--muted);
+  margin-top:13px;
+  font-size:13px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:270px 1fr;
+  gap:20px;
+}
+
+.panel {
+  background:linear-gradient(145deg,rgba(14,35,24,.95),rgba(5,16,11,.95));
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:0 15px 50px rgba(0,0,0,.25);
+}
+
+.sidebar {padding:22px}
+
+.section-title {
+  color:var(--cyan);
+  font-family:Orbitron,sans-serif;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:18px;
+}
+
+.status {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--green);
+  font-size:11px;
+  margin-bottom:24px;
+}
+
+.dot {
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+}
+
+.quick {
+  width:100%;
+  text-align:left;
+  color:#d9eee1;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(165,255,79,.1);
+  padding:13px;
+  border-radius:9px;
+  margin-bottom:9px;
+  font-size:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.quick:hover {
+  border-color:var(--green);
+  color:var(--green);
+  transform:translateX(3px);
+}
+
+.note {
+  color:#789687;
+  font-size:10px;
+  line-height:1.7;
+  margin-top:20px;
+}
+
+.chat {
+  min-height:590px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.chat-head {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:19px 22px;
+  border-bottom:1px solid var(--border);
+}
+
+.avatar {
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  color:#06120b;
+  font-size:20px;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  box-shadow:0 0 20px rgba(57,245,220,.2);
+}
+
+.chat-head h3 {
+  font-family:Orbitron,sans-serif;
+  font-size:12px;
+  color:var(--green);
+}
+
+.chat-head p {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.messages {
+  flex:1;
+  padding:23px;
+  min-height:400px;
+  max-height:500px;
+  overflow-y:auto;
+}
+
+.message {
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+  align-items:flex-start;
+}
+
+.message.user {justify-content:flex-end}
+
+.bubble {
+  max-width:83%;
+  padding:14px 16px;
+  border:1px solid rgba(165,255,79,.13);
+  border-radius:4px 14px 14px 14px;
+  background:rgba(165,255,79,.055);
+  color:#dceee3;
+  font-size:12px;
+  line-height:1.8;
+  white-space:pre-wrap;
+}
+
+.user .bubble {
+  background:rgba(57,245,220,.09);
+  border-color:rgba(57,245,220,.2);
+  border-radius:14px 4px 14px 14px;
+}
+
+.mini-avatar {
+  width:27px;height:27px;
+  flex-shrink:0;
+  display:grid;place-items:center;
+  border-radius:8px;
+  background:#193c29;
+  color:var(--green);
+  font-size:12px;
+}
+
+.chat-input {
+  padding:17px;
+  border-top:1px solid var(--border);
+  display:flex;
+  gap:10px;
+  background:rgba(0,0,0,.15);
+}
+
+input {
+  flex:1;
+  min-width:0;
+  padding:15px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#07130d;
+  color:white;
+  outline:none;
+  font-size:12px;
+}
+
+input:focus {border-color:var(--cyan)}
+
+.send {
+  border:0;
+  border-radius:9px;
+  padding:0 21px;
+  color:#07120b;
+  background:var(--green);
+  font-weight:800;
+  cursor:pointer;
+}
+
+.send:hover {box-shadow:0 0 20px rgba(165,255,79,.3)}
+
+footer {
+  text-align:center;
+  color:#587364;
+  font-size:10px;
+  padding:28px 10px;
+}
+
+@media(max-width:750px) {
+  .layout {grid-template-columns:1fr}
+  .sidebar {order:2}
+  .chat {order:1;min-height:550px}
+  .messages {min-height:350px}
+}
 </style>
 </head>
-<nav class="master-nav">
-  <a href="index.html" class="brand">FARM<span> FUTURE LAB</span></a>
 
-  <div class="nav-links">
-    <a href="index.html">HOME</a>
-    <a href="designer.html">DESIGNER</a>
-    <a href="technology.html">TECHNOLOGY</a>
-    <a href="simulation.html">SIMULATION</a>
-    <a href="dashboard.html">DASHBOARD</a>
-    <a href="comparison.html">COMPARISON</a>
-    <a href="virtual-farm.html">VIRTUAL FARM</a>
-    <a href="farm-map.html">FARM MAP</a>
-    <a href="farm-assistant.html">AI ASSISTANT</a>
-  </div>
-</nav>
-
-<style>
-.master-nav {
-  position: sticky;
-  top: 0;
-  z-index: 9999;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 17px 4%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  background: rgba(3, 15, 11, .96);
-  border-bottom: 1px solid #a5ff3f55;
-  backdrop-filter: blur(18px);
-  font-family: Arial, sans-serif;
-}
-
-.master-nav .brand {
-  color: #f5fff0;
-  font-size: 17px;
-  font-weight: 900;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.master-nav .brand span {
-  color: #a5ff3f;
-}
-
-.master-nav .nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 13px;
-}
-
-.master-nav .nav-links a {
-  color: #c4d8ca;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-decoration: none;
-  transition: .25s;
-}
-
-.master-nav .nav-links a:hover {
-  color: #a5ff3f;
-  text-shadow: 0 0 12px #a5ff3f;
-}
-
-@media(max-width: 850px) {
-  .master-nav {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .master-nav .nav-links {
-    justify-content: flex-start;
-  }
-}
-</style>
 <body>
-<nav>
- <div class="logo">FARM FUTURE LAB.</div>
- <div>
-  <a href="index.html">HOME</a>
-  <a href="technology.html">TECHNOLOGY</a>
-  <a href="simulation.html">SIMULATION</a>
-  <a href="farm-map.html">FARM MAP</a>
- </div>
-</nav>
+
+<header>
+  <div class="logo">FARM <span>FUTURE LAB</span></div>
+  <a href="index.html" class="back">← BACK TO HOME</a>
+</header>
 
 <main>
- <div class="tag">DIGITAL AGRICULTURE / 03</div>
- <h1>YOUR FARM<br><span>ASSISTANT.</span></h1>
- <p class="intro">Explore educational farming recommendations by selecting a crop-related challenge. Discover possible causes and suitable technologies for further investigation.</p>
+  <section class="hero">
+    <div class="eyebrow">INTELLIGENT AGRICULTURE SYSTEM</div>
+    <h1>AI FARM ASSISTANT</h1>
+    <p>Your digital agricultural knowledge assistant.</p>
+  </section>
 
- <section class="assistant">
-  <div class="bothead">
-   <div class="boticon">✦</div>
-   <div>
-    <h2>FARM KNOWLEDGE ASSISTANT</h2>
-    <p>ONLINE · EDUCATIONAL PROTOTYPE</p>
-   </div>
+  <div class="layout">
+
+    <aside class="panel sidebar">
+      <div class="section-title">SYSTEM STATUS</div>
+      <div class="status"><span class="dot"></span> DEMO ASSISTANT ONLINE</div>
+
+      <div class="section-title">QUICK QUESTIONS</div>
+
+      <button class="quick" onclick="quickAsk('What is smart farming?')">🌱 What is smart farming?</button>
+      <button class="quick" onclick="quickAsk('What is precision agriculture?')">🛰️ Precision agriculture</button>
+      <button class="quick" onclick="quickAsk('How does IoT help farmers?')">📡 How does IoT help farmers?</button>
+      <button class="quick" onclick="quickAsk('What are the benefits of agricultural drones?')">🚁 Agricultural drones</button>
+      <button class="quick" onclick="quickAsk('How can farmers save water?')">💧 Smart water management</button>
+      <button class="quick" onclick="quickAsk('What is AI in agriculture?')">🤖 AI in agriculture</button>
+
+      <div class="note">
+        FARM FUTURE LAB KNOWLEDGE MODULE<br><br>
+        This assistant provides predefined educational responses for demonstration purposes. It is not connected to a live AI service.
+      </div>
+    </aside>
+
+    <section class="panel chat">
+      <div class="chat-head">
+        <div class="avatar">✦</div>
+        <div>
+          <h3>FARM AI INTELLIGENCE</h3>
+          <p>Agricultural Knowledge Interface</p>
+        </div>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="message">
+          <div class="mini-avatar">✦</div>
+          <div class="bubble">Welcome to FARM FUTURE LAB AI Assistant! 🌱
+
+I can help you explore smart farming, agricultural technologies, crop management and modern farming systems.
+
+Choose a quick question or type your question below!</div>
+        </div>
+      </div>
+
+      <form class="chat-input" id="chatForm">
+        <input id="userInput" type="text" placeholder="Ask something about agriculture..." autocomplete="off">
+        <button class="send" type="submit">SEND ➤</button>
+      </form>
+    </section>
+
   </div>
-
-  <label for="problem">SELECT A FARM CHALLENGE</label>
-  <select id="problem">
-   <option value="">Choose a challenge...</option>
-   <option value="water">Water management</option>
-   <option value="pest">Pest infestation</option>
-   <option value="temperature">High temperature</option>
-   <option value="growth">Slow crop growth</option>
-   <option value="energy">High energy usage</option>
-  </select>
-
-  <button onclick="getAdvice()">GENERATE RECOMMENDATION ↗</button>
-
-  <div class="answer" id="answer">
-   <h3 id="answerTitle"></h3>
-   <p id="answerText"></p>
-   <ul id="answerList"></ul>
-  </div>
-
-  <p class="note">NOTE: Recommendations are general educational suggestions, not a diagnosis. Check crop species, growing conditions and local agricultural guidance before making farm-management decisions.</p>
- </section>
 </main>
 
-<footer>FARM FUTURE LAB. · FPA405 PROJECT</footer>
+<footer>
+  FARM FUTURE LAB © 2026 · FUTURE OF SMART AGRICULTURE
+</footer>
 
 <script>
-const advice={
- water:{
-  title:"💧 WATER MANAGEMENT",
-  text:"Inconsistent water supply may affect crop development. Review how water is stored and distributed.",
-  steps:["Check the irrigation schedule.","Inspect pipes and connections for leaks.","Explore drip irrigation or soil-moisture monitoring."]
- },
- pest:{
-  title:"🐛 PEST MANAGEMENT",
-  text:"Pest activity should be identified before choosing a control method.",
-  steps:["Inspect affected plants regularly.","Identify the pest and record affected areas.","Explore integrated pest management and seek local agricultural advice."]
- },
- temperature:{
-  title:"🌡️ TEMPERATURE CONTROL",
-  text:"High temperatures may create stress for some crops, depending on their species and growth stage.",
-  steps:["Observe temperature patterns.","Check ventilation and shading.","Explore a smart greenhouse monitoring system."]
- },
- growth:{
-  title:"🌱 CROP GROWTH",
-  text:"Slow growth can have several causes, including nutrient, water, light or environmental conditions.",
-  steps:["Observe leaf and root conditions.","Review water and nutrient management.","Check whether light and growing conditions suit the crop."]
- },
- energy:{
-  title:"☀️ ENERGY MANAGEMENT",
-  text:"Farm energy use can be reviewed to identify opportunities for better efficiency.",
-  steps:["List equipment and operating hours.","Review unnecessary energy usage.","Explore energy-efficient equipment and solar energy."]
- }
-};
+const knowledge = [
+  {
+    keys:["smart farming","smart farm"],
+    answer:"🌱 SMART FARMING\n\nSmart farming uses modern technologies to improve agricultural management.\n\nExamples:\n• IoT sensors to monitor environmental conditions.\n• Drones to observe crop areas.\n• Automated irrigation systems.\n• Digital platforms to manage farm information.\n\nBenefits include better monitoring, efficient resource management and improved decision-making."
+  },
+  {
+    keys:["precision agriculture","precision farming"],
+    answer:"🛰️ PRECISION AGRICULTURE\n\nPrecision agriculture uses information and technology to manage crops and farm resources more accurately.\n\nExamples include GPS mapping, soil monitoring, drone imagery and variable-rate applications.\n\nIts aim is to support more informed farm management."
+  },
+  {
+    keys:["iot","internet of things"],
+    answer:"📡 IoT IN AGRICULTURE\n\nThe Internet of Things connects sensors and devices to collect and share information.\n\nAgricultural uses include:\n• Monitoring soil moisture.\n• Measuring temperature and humidity.\n• Monitoring water systems.\n• Sending alerts when readings change.\n\nIt helps farmers monitor conditions more efficiently."
+  },
+  {
+    keys:["drone","drones"],
+    answer:"🚁 AGRICULTURAL DRONES\n\nDrones can support farm monitoring and crop observation.\n\nCommon applications:\n• Aerial photography.\n• Crop area inspection.\n• Identifying areas that may need attention.\n• Mapping farm conditions.\n\nThey can help farmers observe large areas more efficiently."
+  },
+  {
+    keys:["water","irrigation","save water"],
+    answer:"💧 SMART WATER MANAGEMENT\n\nSmart irrigation uses information such as soil moisture and weather conditions to support irrigation decisions.\n\nPossible technologies:\n• Soil moisture sensors.\n• Automated irrigation controllers.\n• Drip irrigation.\n• Water usage monitoring.\n\nThe goal is to manage water resources more efficiently."
+  },
+  {
+    keys:["artificial intelligence"," ai ","ai in agriculture"],
+    answer:"🤖 AI IN AGRICULTURE\n\nArtificial intelligence can analyse agricultural data and support decision-making.\n\nExamples include:\n• Crop image classification.\n• Plant disease screening.\n• Yield estimation research.\n• Agricultural data analysis.\n\nAI results should be checked and validated before being used for real farm decisions."
+  },
+  {
+    keys:["oil palm","palm oil"],
+    answer:"🌴 OIL PALM TECHNOLOGY\n\nTechnology can support oil palm plantation management through:\n• Drone-based plantation observation.\n• Digital harvesting records.\n• GPS-based mapping.\n• Smart monitoring systems.\n• Digital inventory management.\n\nThese tools can improve information management and operational planning."
+  },
+  {
+    keys:["fertilizer","fertiliser"],
+    answer:"🌿 FERTILIZER MANAGEMENT\n\nGood fertilizer management considers crop requirements, soil conditions and suitable application practices.\n\nDigital farm records and soil testing can help farmers plan fertilizer management more systematically.\n\nAlways follow suitable agronomic recommendations."
+  },
+  {
+    keys:["greenhouse"],
+    answer:"🏡 SMART GREENHOUSE\n\nA smart greenhouse uses monitoring and control technologies to manage growing conditions.\n\nExamples:\n• Temperature sensors.\n• Humidity monitoring.\n• Automated ventilation.\n• Irrigation control.\n• Environmental monitoring dashboards."
+  },
+  {
+    keys:["benefit","advantages"],
+    answer:"✨ BENEFITS OF AGRICULTURAL TECHNOLOGY\n\n1. Better farm monitoring.\n2. More organised farm records.\n3. Improved resource management.\n4. Support for decision-making.\n5. Easier observation of crop conditions.\n\nTechnology works best when combined with good agricultural knowledge and practical management."
+  }
+];
 
-function getAdvice(){
- const selected=document.getElementById("problem").value;
- const result=document.getElementById("answer");
+function getAnswer(question) {
+  const q = question.toLowerCase();
 
- if(!selected){
-  alert("Please select a farm challenge first.");
-  return;
- }
+  for (const item of knowledge) {
+    if (item.keys.some(key => q.includes(key))) {
+      return item.answer;
+    }
+  }
 
- const item=advice[selected];
- document.getElementById("answerTitle").textContent=item.title;
- document.getElementById("answerText").textContent=item.text;
+  return "🌱 THANK YOU FOR YOUR QUESTION!\n\nI am the FARM FUTURE LAB educational demo assistant.\n\nI currently have prepared information about:\n• Smart farming\n• Precision agriculture\n• IoT in agriculture\n• Agricultural drones\n• Smart irrigation\n• AI in agriculture\n• Oil palm technology\n• Greenhouse systems\n\nTry asking about one of these topics!";
+}
 
- const list=document.getElementById("answerList");
- list.innerHTML="";
- item.steps.forEach(step=>{
-  const li=document.createElement("li");
-  li.textContent=step;
-  list.appendChild(li);
- });
+function addMessage(text, sender) {
+  const messages = document.getElementById("messages");
+  const row = document.createElement("div");
+  row.className = "message " + sender;
 
- result.style.display="block";
- result.scrollIntoView({behavior:"smooth"});
+  if (sender === "bot") {
+    const avatar = document.createElement("div");
+    avatar.className = "mini-avatar";
+    avatar.textContent = "✦";
+    row.appendChild(avatar);
+  }
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+
+  row.appendChild(bubble);
+  messages.appendChild(row);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function sendQuestion(question) {
+  const clean = question.trim();
+  if (!clean) return;
+
+  addMessage(clean, "user");
+
+  setTimeout(() => {
+    addMessage(getAnswer(clean), "bot");
+  }, 350);
+}
+
+document.getElementById("chatForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const input = document.getElementById("userInput");
+  sendQuestion(input.value);
+  input.value = "";
+});
+
+function quickAsk(question) {
+  sendQuestion(question);
 }
 </script>
+
 </body>
 </html>
